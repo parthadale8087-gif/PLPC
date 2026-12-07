@@ -1,0 +1,8 @@
+Place your official PRIME LATUR PATTERN CLASSES (PLPC) logo file here as:
+public/images/plpc-logo.png
+
+Recommended specs:
+- PNG or SVG with transparent or crisp white background
+- Aspect ratio: square or horizontal emblem (at least 256px height)
+- When present, the header, footer, login screens, portals, and PDF receipts
+  will automatically display your official logo image.
