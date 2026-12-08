@@ -28,7 +28,13 @@ interface TeacherWithAssignments extends TeacherRecord {
       subjects?: { name?: string };
     }
   >;
-  assignments?: TeacherAssignmentRecord[];
+  assignments?: Array<
+    TeacherAssignmentRecord & {
+      classes?: { name?: string };
+      batches?: { name?: string };
+      subjects?: { name?: string };
+    }
+  >;
 }
 
 interface AdminTeachersClientProps {

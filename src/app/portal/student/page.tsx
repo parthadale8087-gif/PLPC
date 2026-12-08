@@ -12,7 +12,7 @@ export default async function StudentDashboardPage() {
   const data = await loadStudentDashboardData(session);
 
   const attStats = calculateAttendanceStats(data.attendance.map((a) => a.status));
-  const feeStatus = data.fee ? FEE_STATUS_LABELS[data.fee.status] : null;
+  const feeStatus = data.fee ? FEE_STATUS_LABELS[data.fee.status as keyof typeof FEE_STATUS_LABELS] : null;
 
   return (
     <div className="space-y-8">
