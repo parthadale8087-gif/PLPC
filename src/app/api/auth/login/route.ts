@@ -5,12 +5,36 @@ import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 const loginSchema = z.object({
-  role: z.enum(['student', 'teacher', 'admin']),
+  role: z.enum(['student', 'teacher', 'admin', 'parent']),
   identifier: z.string().trim().min(3, 'Enter your ID or email'),
   password: z.string().min(1, 'Enter your password'),
 });
 
 const GENERIC_AUTH_ERROR = 'Invalid login credentials or inactive account.';
+
+// Lightweight in-process brute-force guard for portal sign-ins.
+const LOGIN_WINDOW_MS = 10 * 60 * 1000;
+const MAX_LOGIN_ATTEMPTS = 8;
+const loginAttempts = new Map<string, { count: number; firstAt: number }>();
+
+function isRateLimited(key: string): boolean {
+  const entry = loginAttempts.get(key);
+  if (!entry) return false;
+  if (Date.now() - entry.firstAt > LOGIN_WINDOW_MS) {
+    loginAttempts.delete(key);
+    return false;
+  }
+  return entry.count >= MAX_LOGIN_ATTEMPTS;
+}
+
+function recordFailedAttempt(key: string) {
+  const entry = loginAttempts.get(key);
+  if (!entry || Date.now() - entry.firstAt > LOGIN_WINDOW_MS) {
+    loginAttempts.set(key, { count: 1, firstAt: Date.now() });
+    return;
+  }
+  entry.count += 1;
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -32,6 +56,15 @@ export async function POST(request: NextRequest) {
     }
 
     const { role, identifier, password } = parsed.data;
+
+    const clientKey = `${role}:${identifier.toLowerCase()}`;
+    if (isRateLimited(clientKey)) {
+      return NextResponse.json(
+        { error: 'Too many failed attempts. Please wait a few minutes and try again.' },
+        { status: 429 }
+      );
+    }
+
     const admin = createSupabaseAdminClient();
 
     let loginEmail: string | null = null;
@@ -46,6 +79,7 @@ export async function POST(request: NextRequest) {
         .maybeSingle();
 
       if (!teacher || !teacher.is_active) {
+        recordFailedAttempt(clientKey);
         return NextResponse.json({ error: GENERIC_AUTH_ERROR }, { status: 401 });
       }
       loginEmail = teacher.email;
@@ -59,10 +93,56 @@ export async function POST(request: NextRequest) {
         .maybeSingle();
 
       if (!student || !student.is_active) {
+        recordFailedAttempt(clientKey);
         return NextResponse.json({ error: GENERIC_AUTH_ERROR }, { status: 401 });
       }
       loginEmail = student.email;
       targetProfileId = student.profile_id;
+    } else if (role === 'parent') {
+      // Parents may sign in with their registered email address or 10-digit mobile.
+      const normalized = identifier.trim();
+      let parentProfile: { id: string; email: string; is_active: boolean } | null = null;
+
+      if (normalized.includes('@')) {
+        const { data } = await admin
+          .from('profiles')
+          .select('id, email, is_active, role')
+          .eq('email', normalized.toLowerCase())
+          .eq('role', 'parent')
+          .maybeSingle();
+        if (data) parentProfile = data;
+      } else {
+        const { data } = await admin
+          .from('profiles')
+          .select('id, email, is_active, role')
+          .eq('phone', normalized)
+          .eq('role', 'parent')
+          .maybeSingle();
+
+        if (data) {
+          parentProfile = data;
+        } else {
+          const { data: parentRow } = await admin
+            .from('parents')
+            .select('profile_id, email, is_active')
+            .eq('mobile', normalized)
+            .maybeSingle();
+          if (parentRow?.is_active) {
+            parentProfile = {
+              id: parentRow.profile_id,
+              email: parentRow.email,
+              is_active: true,
+            };
+          }
+        }
+      }
+
+      if (!parentProfile || !parentProfile.is_active) {
+        recordFailedAttempt(clientKey);
+        return NextResponse.json({ error: GENERIC_AUTH_ERROR }, { status: 401 });
+      }
+      loginEmail = parentProfile.email;
+      targetProfileId = parentProfile.id;
     } else {
       const { data: adminProfile } = await admin
         .from('profiles')
@@ -72,6 +152,7 @@ export async function POST(request: NextRequest) {
         .maybeSingle();
 
       if (!adminProfile || !adminProfile.is_active) {
+        recordFailedAttempt(clientKey);
         return NextResponse.json({ error: GENERIC_AUTH_ERROR }, { status: 401 });
       }
       loginEmail = adminProfile.email;
@@ -79,6 +160,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (!loginEmail || !targetProfileId) {
+      recordFailedAttempt(clientKey);
       return NextResponse.json({ error: GENERIC_AUTH_ERROR }, { status: 401 });
     }
 
@@ -90,6 +172,7 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (!profile || !profile.is_active || profile.role !== role) {
+      recordFailedAttempt(clientKey);
       return NextResponse.json({ error: GENERIC_AUTH_ERROR }, { status: 401 });
     }
 
@@ -100,12 +183,15 @@ export async function POST(request: NextRequest) {
     });
 
     if (signInError) {
+      recordFailedAttempt(clientKey);
       return NextResponse.json({ error: GENERIC_AUTH_ERROR }, { status: 401 });
     }
 
+    loginAttempts.delete(clientKey);
+
     const redirectTo =
-      role === 'student' && profile.must_change_password
-        ? '/portal/student/change-password'
+      (role === 'student' || role === 'parent') && profile.must_change_password
+        ? `/portal/${role}/change-password`
         : `/portal/${role}`;
 
     return NextResponse.json({

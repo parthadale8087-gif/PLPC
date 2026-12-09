@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Shield, Users, Award, BookOpen, Menu, X, ChevronRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Shield, Users, Award, BookOpen, X } from 'lucide-react';
 import type { ClassRecord, BatchRecord } from '@/types/database';
 
 interface HeroSectionProps {
@@ -52,15 +52,7 @@ export function HeroSection({ classes, batches, supabaseConfigured }: HeroSectio
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [imageModalOpen, setImageModalOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const openImageModal = () => {
     setImageModalOpen(true);
@@ -158,11 +150,11 @@ export function HeroSection({ classes, batches, supabaseConfigured }: HeroSectio
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(185,28,28,0.15)_0%,transparent_60%)]" />
       </div>
 
-      {/* Hamburger Menu Button - Top Right */}
+      {/* Official Poster Button - Top Right */}
       <button
         onClick={openImageModal}
         className="absolute top-6 right-6 z-30 flex flex-col items-center justify-center gap-5 w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:border-white/30 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-red-500/50"
-        aria-label="View campus gallery"
+        aria-label="View official poster"
         aria-expanded={imageModalOpen}
       >
         <span className="relative w-5 h-0.5 bg-white rounded transition-all duration-300" />
@@ -210,33 +202,33 @@ export function HeroSection({ classes, batches, supabaseConfigured }: HeroSectio
 
             <div className="text-base text-slate-300/80 max-w-xl leading-relaxed space-y-3">
               <p>
-                With over a decade of academic excellence, PLPC combines the legendary <strong>Latur Pattern</strong> methodology 
-                with modern digital learning tools. Our structured approach ensures every student builds strong fundamentals, 
-                develops problem-solving speed, and achieves their target ranks.
+                For 13 years, PLPC has brought the legendary <strong>Latur Pattern</strong> approach to
+                students in Gevrai and nearby communities. Our teaching builds clear fundamentals,
+                problem-solving confidence and exam readiness from Std 5th to 12th.
               </p>
               <p>
-                Experience disciplined coaching with daily practice problems (DPPs), weekly cumulative tests, 
-                verified attendance tracking, and transparent fee management — all in one integrated platform.
+                Learn with digital-board lessons, regular tests, personal attention in small batches,
+                and a secure parent portal for attendance, exam marks and study material.
               </p>
             </div>
 
             {/* Stats Bar */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/10">
               <div className="space-y-1">
-                <div className="text-2xl sm:text-3xl font-extrabold text-white">10+</div>
-                <div className="text-xs text-slate-400">Academic Tracks</div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white">13</div>
+                <div className="text-xs text-slate-400">Glorious Years</div>
               </div>
               <div className="space-y-1">
-                <div className="text-2xl sm:text-3xl font-extrabold text-white">5000+</div>
-                <div className="text-xs text-slate-400">Students Mentored</div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white">531+</div>
+                <div className="text-xs text-slate-400">Medals Won (2024-25)</div>
               </div>
               <div className="space-y-1">
-                <div className="text-2xl sm:text-3xl font-extrabold text-white">50+</div>
-                <div className="text-xs text-slate-400">Expert Faculty</div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white">5th–12th</div>
+                <div className="text-xs text-slate-400">Classes Supported</div>
               </div>
               <div className="space-y-1">
-                <div className="text-2xl sm:text-3xl font-extrabold text-white">95%+</div>
-                <div className="text-xs text-slate-400">Success Rate</div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white">90%</div>
+                <div className="text-xs text-slate-400">Up to N-SAT Scholarship</div>
               </div>
             </div>
 
@@ -548,25 +540,26 @@ export function HeroSection({ classes, batches, supabaseConfigured }: HeroSectio
           onClick={closeImageModal}
           role="dialog"
           aria-modal="true"
-          aria-label="Campus gallery view"
+          aria-label="Official poster view"
         >
           <button
             onClick={closeImageModal}
             className="absolute top-6 right-6 z-60 flex items-center justify-center w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 transition-colors text-white focus:outline-none focus:ring-2 focus:ring-red-500"
-            aria-label="Close gallery"
+            aria-label="Close poster"
           >
             <X className="h-6 w-6" />
           </button>
           
           <div className="relative max-w-[90vw] max-h-[90vh] p-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/hero-mobile-optimized.png"
-              alt="PLPC Campus Gallery - Latur Pattern Classes"
+              src="/images/uploaded/image5.png"
+              alt="Official PLPC 10th Board 2026 meritorious students result poster"
               className="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl border border-white/10"
               onClick={(e) => e.stopPropagation()}
             />
             <p className="absolute bottom-[-40px] left-1/2 -translate-x-1/2 text-center text-white/60 text-sm font-medium">
-              PLPC Campus · Latur, Maharashtra
+              Official PLPC 10th Board 2026 Result Poster · Gevrai
             </p>
           </div>
         </div>

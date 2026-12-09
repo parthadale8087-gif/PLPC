@@ -5,7 +5,14 @@ import { isPreviewModeAllowed, isSupabaseAdminConfigured, isSupabasePublicConfig
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { PREVIEW_STUDENTS, PREVIEW_TEACHERS } from '@/lib/preview/mock-data';
-import type { ProfileRecord, StudentRecord, TeacherRecord, UserRole } from '@/types/database';
+import { PREVIEW_PARENT, PREVIEW_PARENT_CHILDREN } from '@/lib/preview/parent-mock-data';
+import type {
+  ParentRecord,
+  ProfileRecord,
+  StudentRecord,
+  TeacherRecord,
+  UserRole,
+} from '@/types/database';
 
 export const PREVIEW_ROLE_COOKIE = 'plpc_preview_role';
 
@@ -16,6 +23,8 @@ export interface PortalSessionContext {
   profile: ProfileRecord;
   student: StudentRecord | null;
   teacher: TeacherRecord | null;
+  parent: ParentRecord | null;
+  children: StudentRecord[];
 }
 
 export async function getPortalSession(): Promise<PortalSessionContext | null> {
@@ -24,8 +33,30 @@ export async function getPortalSession(): Promise<PortalSessionContext | null> {
 
     const cookieStore = await cookies();
     const previewRole = cookieStore.get(PREVIEW_ROLE_COOKIE)?.value as UserRole | undefined;
-    if (!previewRole || !['admin', 'teacher', 'student'].includes(previewRole)) {
+    if (!previewRole || !['admin', 'teacher', 'student', 'parent'].includes(previewRole)) {
       return null;
+    }
+
+    if (previewRole === 'parent') {
+      return {
+        mode: 'preview',
+        userId: PREVIEW_PARENT.profile_id,
+        role: 'parent',
+        profile: {
+          id: PREVIEW_PARENT.profile_id,
+          role: 'parent',
+          full_name: PREVIEW_PARENT.full_name,
+          email: PREVIEW_PARENT.email,
+          phone: PREVIEW_PARENT.mobile,
+          is_active: true,
+          must_change_password: false,
+          created_at: PREVIEW_PARENT.created_at,
+        },
+        student: null,
+        teacher: null,
+        parent: PREVIEW_PARENT,
+        children: PREVIEW_PARENT_CHILDREN,
+      };
     }
 
     if (previewRole === 'student') {
@@ -46,6 +77,8 @@ export async function getPortalSession(): Promise<PortalSessionContext | null> {
         },
         student: s,
         teacher: null,
+        parent: null,
+        children: [],
       };
     }
 
@@ -67,6 +100,8 @@ export async function getPortalSession(): Promise<PortalSessionContext | null> {
         },
         student: null,
         teacher: t,
+        parent: null,
+        children: [],
       };
     }
 
@@ -86,6 +121,8 @@ export async function getPortalSession(): Promise<PortalSessionContext | null> {
       },
       student: null,
       teacher: null,
+      parent: null,
+      children: [],
     };
   }
 
@@ -114,6 +151,8 @@ export async function getPortalSession(): Promise<PortalSessionContext | null> {
 
   let student: StudentRecord | null = null;
   let teacher: TeacherRecord | null = null;
+  let parent: ParentRecord | null = null;
+  let children: StudentRecord[] = [];
 
   if (typedProfile.role === 'student') {
     const { data: studentRow } = await admin
@@ -143,6 +182,45 @@ export async function getPortalSession(): Promise<PortalSessionContext | null> {
     }
 
     teacher = teacherRow as TeacherRecord;
+  } else if (typedProfile.role === 'parent') {
+    const { data: parentRow } = await admin
+      .from('parents')
+      .select('*')
+      .eq('profile_id', user.id)
+      .single();
+
+    if (!parentRow || !parentRow.is_active) {
+      return null;
+    }
+
+    parent = parentRow as ParentRecord;
+
+    const { data: links } = await admin
+      .from('parent_students')
+      .select('student_id, relationship, students(*, classes(name), batches(name))')
+      .eq('parent_id', parent.id);
+
+    type LinkedStudentRow = StudentRecord & {
+      classes?: { name?: string } | null;
+      batches?: { name?: string } | null;
+    };
+
+    const rawLinks = (links ?? []) as unknown as Array<{
+      students?: LinkedStudentRow | LinkedStudentRow[] | null;
+    }>;
+
+    children = rawLinks
+      .flatMap((link) => {
+        const row = Array.isArray(link.students) ? link.students[0] : link.students;
+        if (!row || row.is_active === false) return [];
+        return [
+          {
+            ...row,
+            class_name: row.classes?.name,
+            batch_name: row.batches?.name,
+          } as StudentRecord,
+        ];
+      });
   }
 
   return {
@@ -152,6 +230,8 @@ export async function getPortalSession(): Promise<PortalSessionContext | null> {
     profile: typedProfile,
     student,
     teacher,
+    parent,
+    children,
   };
 }
 
@@ -171,11 +251,11 @@ export async function requirePortalSession(
 
   if (
     session.mode === 'live' &&
-    session.role === 'student' &&
+    (session.role === 'student' || session.role === 'parent') &&
     session.profile.must_change_password &&
     !options?.allowMustChangePassword
   ) {
-    redirect('/portal/student/change-password');
+    redirect(`/portal/${session.role}/change-password`);
   }
 
   return session;

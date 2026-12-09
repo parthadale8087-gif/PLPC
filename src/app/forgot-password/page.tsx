@@ -9,10 +9,10 @@ import type { UserRole } from '@/types/database';
 
 function ForgotPasswordForm() {
   const params = useSearchParams();
-  const initialRole = (params.get('role') as UserRole) || 'student';
+  const initialRole = (params.get('role') as UserRole) || 'parent';
 
   const [role, setRole] = useState<UserRole>(
-    ['student', 'teacher', 'admin'].includes(initialRole) ? initialRole : 'student'
+    ['teacher', 'admin', 'parent'].includes(initialRole) ? initialRole : 'parent'
   );
   const [identifier, setIdentifier] = useState('');
   const [loading, setLoading] = useState(false);
@@ -49,8 +49,8 @@ function ForgotPasswordForm() {
       <div>
         <h1 className="text-xl font-bold text-slate-900">Reset Portal Password</h1>
         <p className="mt-1 text-xs text-slate-600">
-          Enter your PLPC Student ID, Teacher ID, or Admin Email to receive a secure password reset
-          link.
+          Enter your registered parent mobile/email, Teacher ID, or Admin Email to receive a secure
+          password reset link.
         </p>
       </div>
 
@@ -78,7 +78,7 @@ function ForgotPasswordForm() {
             onChange={(e) => setRole(e.target.value as UserRole)}
             className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-red-700 focus:outline-none"
           >
-            <option value="student">Student (Student ID)</option>
+            <option value="parent">Parent (Registered Mobile or Email)</option>
             <option value="teacher">Teacher / Faculty (Teacher ID)</option>
             <option value="admin">Admin (Admin Email)</option>
           </select>
@@ -86,20 +86,20 @@ function ForgotPasswordForm() {
 
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
-            {role === 'student'
-              ? 'Student ID'
+            {role === 'parent'
+              ? 'Registered Mobile or Email'
               : role === 'teacher'
               ? 'Teacher ID'
               : 'Admin Email'}
           </label>
           <input
-            type={role === 'admin' ? 'email' : 'text'}
+            type="text"
             required
             value={identifier}
             onChange={(e) => setIdentifier(e.target.value)}
             placeholder={
-              role === 'student'
-                ? 'PLPC-2026-0001'
+              role === 'parent'
+                ? '9890123450 or parent@email.com'
                 : role === 'teacher'
                 ? 'PLPC-T-001'
                 : 'admin@plpc-institute.in'

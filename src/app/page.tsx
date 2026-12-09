@@ -8,6 +8,7 @@ import { AboutPLPC } from '@/components/public/AboutPLPC';
 import { CoursesOffered } from '@/components/public/CoursesOffered';
 import { WhyChoosePLPC } from '@/components/public/WhyChoosePLPC';
 import { ResultsAchievements } from '@/components/public/ResultsAchievements';
+import { OfficialPosters } from '@/components/public/OfficialPosters';
 import { NoticesAnnouncements } from '@/components/public/NoticesAnnouncements';
 import { ContactSection } from '@/components/public/ContactSection';
 import { FloatingContact } from '@/components/public/FloatingContact';
@@ -50,6 +51,9 @@ async function HomeDynamicContent() {
 
       {/* Results & Achievements */}
       <ResultsAchievements />
+
+      {/* Official Posters & English Summaries */}
+      <OfficialPosters />
 
       {/* Notices & Announcements */}
       <NoticesAnnouncements

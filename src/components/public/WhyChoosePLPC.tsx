@@ -9,74 +9,82 @@ import {
 const highlights = [
   {
     icon: Users,
-    title: 'Expert Faculty Team',
-    description: '50+ highly qualified educators including IITians, NITians, and medical professionals with 10-20 years of competitive coaching experience.',
-    stat: '15:1',
-    statLabel: 'Student-Faculty Ratio',
+    title: 'Experienced Subject Faculty',
+    description:
+      'A dedicated teaching team across Physics, Chemistry, Mathematics, Biology and English, including M.Sc., M.A., B.Ed. and Ph.D. qualified faculty.',
+    stat: 'M.Sc./M.A.',
+    statLabel: 'Qualified Teaching Team',
   },
   {
     icon: BookOpen,
-    title: 'Daily Practice Problems (DPPs)',
-    description: 'Curated daily problem sets for every subject ensuring consistent practice, concept reinforcement, and speed building aligned with exam patterns.',
-    stat: '200+',
-    statLabel: 'DPPs per Subject/Year',
+    title: 'Digital Board & Concept Teaching',
+    description:
+      'Digital-board lessons with PPT and animation support help students understand core concepts clearly before moving to problem solving.',
+    stat: 'PPT + Animation',
+    statLabel: 'Chapter Explanations',
   },
   {
     icon: Target,
-    title: 'Latur Pattern Test Series',
-    description: 'Weekly cumulative OMR/CBT tests mirroring actual exam conditions. Detailed performance analysis with rank prediction and improvement tracking.',
-    stat: '50+',
-    statLabel: 'Tests per Academic Year',
+    title: 'Regular Test Series',
+    description:
+      'Regular NEET/JEE-pattern tests and cumulative assessments help students build speed, accuracy and exam temperament.',
+    stat: 'Regular',
+    statLabel: 'Tests & Assessments',
   },
   {
     icon: BarChart2,
-    title: 'Performance Analytics',
-    description: 'Real-time dashboard with subject-wise analytics, weak area identification, peer comparison, and personalized improvement recommendations.',
+    title: 'Parent Progress Tracking',
+    description:
+      'A secure parent portal shows attendance, examination marks, previous test papers and subject-wise progress in one place.',
     stat: 'Live',
-    statLabel: 'Progress Tracking',
+    statLabel: 'Parent Portal Updates',
   },
   {
     icon: Brain,
-    title: 'Mental Conditioning',
-    description: 'Regular motivation sessions, stress management workshops, exam temperament training, and psychological counseling for peak performance.',
-    stat: 'Monthly',
-    statLabel: 'Conditioning Sessions',
+    title: 'Personal Attention',
+    description:
+      'Limited students per batch allow teachers to track individual progress, clear doubts and give personal academic guidance.',
+    stat: 'Small',
+    statLabel: 'Batch Size',
   },
   {
     icon: Heart,
-    title: 'Personal Academic Support',
-    description: 'Doubt clearing sessions, one-on-one mentoring, parent-teacher meetings, and customized study plans for every student\'s unique needs.',
-    stat: '24/7',
-    statLabel: 'Doubt Support Portal',
+    title: 'Focused Study Environment',
+    description:
+      'A calm learning environment with filtered drinking water and separate washroom facilities supports student well-being through the day.',
+    stat: 'Safe',
+    statLabel: 'Learning Environment',
   },
   {
     icon: Award,
-    title: 'Proven Results',
-    description: 'Consistent top 100 ranks in JEE Advanced, NEET-UG, and MHT-CET. 95%+ students secure admissions in IITs, NITs, AIIMS, and top medical/engineering colleges.',
-    stat: '95%+',
-    statLabel: 'Selection Rate',
+    title: 'Genuine Achievements',
+    description:
+      'Netizens Foundation students won 531+ medals in various school competitions in 2024-25. 10th Board 2026 top scores include 96.40%.',
+    stat: '531+',
+    statLabel: 'Medals Won (2024-25)',
   },
   {
     icon: Shield,
     title: 'Transparent Digital Platform',
-    description: 'Integrated portal with live attendance, verified fee transactions, study material access, instant notifications, and complete audit trails.',
+    description:
+      'Admin-controlled parent accounts, verified fee transactions, audit-trailed attendance and strict data privacy.',
     stat: '100%',
-    statLabel: 'Digital Transparency',
+    statLabel: 'Admin-Verified Access',
   },
 ];
 
 const differentiators = [
-  { icon: GraduationCap, title: 'Latur Pattern Pedagogy', desc: 'Unique analytical testing methodology developed over decades in Latur region' },
-  { icon: Clock, title: 'Optimal Batch Size', desc: 'Maximum 60 students per batch ensuring personal attention and effective doubt resolution' },
-  { icon: Zap, title: 'Integrated Board + Competitive', desc: 'Simultaneous preparation for Board exams and competitive entrance tests' },
-  { icon: Brain, title: 'Concept-First Approach', desc: 'Deep conceptual understanding before problem-solving — no rote memorization' },
-  { icon: Heart, title: 'Student Well-being Focus', desc: 'Regular health checkups, stress management, and balanced schedule preventing burnout' },
-  { icon: Shield, title: 'Admin-Controlled Security', desc: 'No public registration — all accounts verified and activated by administration only' },
+  { icon: GraduationCap, title: 'Latur Pattern Pedagogy', desc: 'Analytical testing methodology rooted in the Latur Pattern approach to competitive exam preparation' },
+  { icon: Clock, title: 'Limited Batch Size', desc: 'Restricted students per batch to ensure personal attention and effective doubt resolution' },
+  { icon: Zap, title: 'Integrated Board + Competitive', desc: 'Simultaneous preparation for school/Board exams and NEET, JEE and MHT-CET' },
+  { icon: Brain, title: 'Concept-First Approach', desc: 'Digital-board lessons, PPT and animation-supported explanations before problem-solving practice' },
+  { icon: Heart, title: 'Parent Communication', desc: 'A secure parent portal keeps families informed about attendance, marks and academic updates' },
+  { icon: Shield, title: 'Admin-Controlled Security', desc: 'No public registration — every parent account and child link is verified by the administration' },
 ];
 
 export function WhyChoosePLPC() {
   return (
-    <section id="why-choose" className="py-20 lg:py-28 bg-white">
+    <section id="methodology" className="py-20 lg:py-28 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -173,25 +181,28 @@ export function WhyChoosePLPC() {
             <div className="relative">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/20 border border-white/30 px-3 py-1 text-xs font-bold mb-4">
                 <Shield className="h-3.5 w-3.5" />
-                Trusted by Families
+                Parent Portal
               </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold mb-4">Parents Trust PLPC for Their Children\'s Future</h3>
+              <h3 className="text-2xl sm:text-3xl font-extrabold mb-4">
+                Parents Stay Informed at Every Step
+              </h3>
               <p className="text-red-100 leading-relaxed mb-6 max-w-xl">
-                "The transparency of the digital platform — live attendance, fee receipts, test results — gives us complete peace of mind. 
-                Our daughter\'s progress is visible every single day."
+                The PLPC Parent Portal gives linked parents a secure, read-only view of their child&apos;s
+                attendance, examination performance, previous test papers and academic progress — all
+                in one place, updated by teachers and administrators.
               </p>
               <div className="flex flex-wrap items-center gap-6 text-sm">
                 <div className="flex items-center gap-2 text-red-100">
                   <CheckCircle2 className="h-4 w-4 text-amber-300" />
-                  2000+ Active Parent Accounts
+                  Admin-created parent accounts
                 </div>
                 <div className="flex items-center gap-2 text-red-100">
                   <CheckCircle2 className="h-4 w-4 text-amber-300" />
-                  98% Parent Satisfaction
+                  Child-wise, server-verified access
                 </div>
                 <div className="flex items-center gap-2 text-red-100">
                   <CheckCircle2 className="h-4 w-4 text-amber-300" />
-                  Real-time Progress Access
+                  Attendance, marks and test papers
                 </div>
               </div>
             </div>
@@ -200,22 +211,30 @@ export function WhyChoosePLPC() {
           <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs">
             <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold uppercase text-amber-800 mb-4">
               <Award className="h-3.5 w-3.5" />
-              Parent Testimonial
+              What Parents Can View
             </div>
-            <blockquote className="text-slate-700 leading-relaxed italic mb-6">
-              "PLPC\'s Latur Pattern methodology transformed my son\'s approach from memorization to understanding. 
-              The daily DPPs, weekly tests, and faculty mentorship got him a top 500 rank in JEE Advanced. 
-              The portal keeps us informed every step of the way."
-            </blockquote>
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center">
-                <Users className="h-5 w-5 text-red-700" />
-              </div>
-              <div>
-                <div className="font-semibold text-slate-900">Mr. Sanjay Deshmukh</div>
-                <div className="text-xs text-slate-500">Parent of Aarav (JEE Adv. AIR 487)</div>
-              </div>
-            </div>
+            <ul className="space-y-3 text-sm text-slate-700">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
+                <span>Daily and monthly attendance with Present, Absent and Leave statuses.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
+                <span>Published examination marks, subject-wise results and progress trends.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
+                <span>Previous test papers and authorized study material.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
+                <span>Academic updates and notices published by the institute.</span>
+              </li>
+            </ul>
+            <p className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+              Parent access is issued only after the institute verifies the student record. Public
+              parent self-registration is disabled.
+            </p>
           </div>
         </div>
       </div>

@@ -7,40 +7,46 @@ const features = [
   {
     icon: Target,
     title: 'Latur Pattern Methodology',
-    description: 'Our signature analytical testing system builds conceptual clarity, speed, and accuracy through structured daily practice and cumulative assessment.',
+    description:
+      'Our analytical testing approach builds conceptual clarity, speed, and accuracy through structured practice and cumulative assessment.',
   },
   {
     icon: Users,
-    title: 'Experienced Faculty Team',
-    description: '50+ expert educators including IITians, NITians, and medical professionals with decades of competitive exam coaching experience.',
+    title: 'Experienced Subject Faculty',
+    description:
+      'A dedicated teaching team across Physics, Chemistry, Mathematics, Biology and English, including M.Sc., M.A., B.Ed. and Ph.D. qualified faculty.',
   },
   {
     icon: BookOpen,
     title: 'Comprehensive Study Material',
-    description: 'Curated notes, Daily Practice Problems (DPPs), test papers, and reference modules — all aligned with latest exam patterns and syllabi.',
+    description:
+      'Chapter-wise notes, study material, digital-board lessons, PPT and animation-supported explanations aligned with Board and competitive exam syllabi.',
   },
   {
     icon: Award,
-    title: 'Proven Track Record',
-    description: 'Consistent top ranks in JEE Main, JEE Advanced, NEET-UG, and MHT-CET with 95%+ students securing admissions in premier institutes.',
+    title: 'Board + Competitive Preparation',
+    description:
+      'Integrated preparation for school/Board exams and NEET, JEE, MHT-CET and Foundation programmes for Std 5th to 12th.',
   },
   {
     icon: Zap,
     title: 'Digital Learning Platform',
-    description: 'Integrated student portal with live attendance, fee management, study material access, performance analytics, and instant notifications.',
+    description:
+      'Integrated parent portal with live attendance, examination marks, previous test papers, progress analytics, and instant academic updates.',
   },
   {
     icon: Shield,
     title: 'Transparent & Secure',
-    description: 'Admin-controlled accounts, verified fee transactions, audit-trailed attendance, and strict data privacy — trusted by thousands of parents.',
+    description:
+      'Admin-controlled accounts, verified fee transactions, audit-trailed attendance, and strict data privacy for every linked parent.',
   },
 ];
 
 const stats = [
-  { value: '15+', label: 'Years of Excellence', icon: Award },
-  { value: '5000+', label: 'Students Mentored', icon: Users },
-  { value: '50+', label: 'Expert Faculty', icon: BookOpen },
-  { value: '95%+', label: 'Selection Rate', icon: Target },
+  { value: '13', label: 'Glorious Years', icon: Award },
+  { value: '531+', label: 'Medals Won (2024-25)', icon: Users },
+  { value: '90%', label: 'Up to N-SAT Scholarship', icon: BookOpen },
+  { value: '2', label: 'Campus Branches in Gevrai', icon: Target },
 ];
 
 export function AboutPLPC() {
@@ -58,9 +64,9 @@ export function AboutPLPC() {
             <span className="text-red-700">Disciplined Excellence</span>
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed">
-            Established with a vision to provide world-class competitive coaching in Latur, PLPC has become 
-            the trusted name for Foundation, JEE, NEET, and MHT-CET preparation. Our unique Latur Pattern 
-            methodology combines rigorous academics with psychological preparation for exam success.
+            For 13 glorious years, PLPC has supported students in Gevrai and nearby communities with
+            disciplined Foundation, JEE, NEET, MHT-CET and Board preparation. Our Latur Pattern
+            methodology combines rigorous academics with personal attention and exam-focused practice.
           </p>
         </div>
 
@@ -150,17 +156,17 @@ export function AboutPLPC() {
                 <Award className="h-3.5 w-3.5" />
                 Our Vision
               </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold mb-4">Latur\'s Premier Institute</h3>
+              <h3 className="text-2xl sm:text-3xl font-extrabold mb-4">Our Vision</h3>
               <p className="text-red-100 leading-relaxed mb-6">
-                To be the most trusted coaching institute in Maharashtra, recognized for academic integrity, 
-                student-centric approach, and consistent production of top-rank holders across all competitive exams.
+                To be a trusted coaching institute in Gevrai and the surrounding region, recognised for
+                academic integrity, student-centric teaching and transparent communication with parents.
               </p>
               <ul className="space-y-3">
                 {[
-                  'Top 100 JEE/NEET ranks annually',
-                  'Digital-first transparent education',
-                  'Parent-student progress partnership',
-                  'Continuous curriculum innovation',
+                  'Concept-first teaching from Std 5th to 12th',
+                  'Digital board, PPT and animation support',
+                  'Regular tests and revision cycles',
+                  'Admin-verified parent progress tracking',
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-red-100">
                     <CheckCircle2 className="h-5 w-5 text-amber-300 shrink-0" />

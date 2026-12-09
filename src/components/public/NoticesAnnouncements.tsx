@@ -23,19 +23,16 @@ const audienceLabels: Record<string, string> = {
   batch: 'Specific Batch',
 };
 
-export function NoticesAnnouncements({ announcements }: NoticesAnnouncementsProps) {
-  const latestAnnouncements = announcements.slice(0, 6);
-  const hasMore = announcements.length > 6;
-
-  // Render empty state
-  const EmptyState = () => (
+function EmptyState() {
+  return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-12 sm:p-16 text-center">
       <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 mb-6">
         <Bell className="h-8 w-8 text-slate-400" />
       </div>
       <h3 className="text-xl font-bold text-slate-900 mb-2">No Announcements Yet</h3>
       <p className="text-slate-600 mb-6 max-w-md mx-auto">
-        The administration hasn't posted any public notices. Check back soon for updates on admissions, exams, and events.
+        The administration hasn&apos;t posted any public notices. Check back soon for updates on
+        admissions, exams, and events.
       </p>
       <div className="flex items-center justify-center gap-4 text-sm text-slate-500">
         <span className="flex items-center gap-1.5">
@@ -49,11 +46,12 @@ export function NoticesAnnouncements({ announcements }: NoticesAnnouncementsProp
       </div>
     </div>
   );
+}
 
-  // Render announcements grid
-  const AnnouncementsGrid = () => (
+function AnnouncementsGrid({ announcements }: { announcements: AnnouncementRecord[] }) {
+  return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {latestAnnouncements.map((ann, i) => {
+      {announcements.map((ann, i) => {
         const config = priorityConfig[ann.priority as keyof typeof priorityConfig] || priorityConfig.normal;
         const PriorityIcon = config.icon;
         return (
@@ -120,9 +118,10 @@ export function NoticesAnnouncements({ announcements }: NoticesAnnouncementsProp
       })}
     </div>
   );
+}
 
-  // Render quick links section
-  const QuickLinksSection = () => (
+function QuickLinksSection() {
+  return (
     <div className="mt-16 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 p-8 sm:p-10 text-white relative overflow-hidden">
       <div 
         className="absolute inset-0 opacity-50" 
@@ -138,7 +137,7 @@ export function NoticesAnnouncements({ announcements }: NoticesAnnouncementsProp
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <button
-            onClick={() => window.open('https://wa.me/912382240000', '_blank')}
+            onClick={() => window.open('https://wa.me/919921750166', '_blank')}
             className="inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-700 transition-colors"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
@@ -146,12 +145,13 @@ export function NoticesAnnouncements({ announcements }: NoticesAnnouncementsProp
             </svg>
             WhatsApp Channel
           </button>
-          <button
+          <Link
+            href="/login/parent"
             className="inline-flex items-center gap-2 rounded-lg border-2 border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
           >
             <Bell className="h-5 w-5" />
-            Email Alerts
-          </button>
+            Parent Portal
+          </Link>
           <a
             href="/notices"
             className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-600 transition-colors"
@@ -163,6 +163,11 @@ export function NoticesAnnouncements({ announcements }: NoticesAnnouncementsProp
       </div>
     </div>
   );
+}
+
+export function NoticesAnnouncements({ announcements }: NoticesAnnouncementsProps) {
+  const latestAnnouncements = announcements.slice(0, 6);
+  const hasMore = announcements.length > 6;
 
   return (
     <section id="announcements" className="py-20 lg:py-28 bg-white">
@@ -192,7 +197,7 @@ export function NoticesAnnouncements({ announcements }: NoticesAnnouncementsProp
         </div>
 
         {/* Announcements Content */}
-        {announcements.length === 0 ? <EmptyState /> : <AnnouncementsGrid />}
+        {announcements.length === 0 ? <EmptyState /> : <AnnouncementsGrid announcements={latestAnnouncements} />}
 
         {/* Quick Links */}
         <QuickLinksSection />

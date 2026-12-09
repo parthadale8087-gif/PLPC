@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { MessageCircle, Phone, X, HelpCircle, Zap } from 'lucide-react';
 
 export function FloatingContact() {
@@ -31,13 +32,13 @@ export function FloatingContact() {
   };
 
   const openWhatsApp = () => {
-    const phone = '912382240000';
+    const phone = '919921750166';
     const message = 'Hello PLPC, I would like to enquire about admissions for 2026-27.';
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   const openCall = () => {
-    window.location.href = 'tel:+912382240000';
+    window.location.href = 'tel:+919921750166';
   };
 
   if (!visible) return null;
@@ -153,19 +154,21 @@ export function FloatingContact() {
                 <div className="h-8 w-8 rounded-lg bg-blue-100 flex items-center justify-center">
                   <Phone className="h-4.5 w-4.5 text-blue-700" />
                 </div>
-                <span>Call: +91 2382-240-000</span>
+                <span>Call: +91 99217 50166</span>
               </button>
-              <button
-                onClick={() => window.location.href = 'mailto:admissions@plpc-latur.example'}
+              <Link
+                href="/login/parent"
                 className="w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-red-50 hover:text-red-700 transition-colors"
               >
                 <div className="h-8 w-8 rounded-lg bg-red-100 flex items-center justify-center">
                   <Zap className="h-4.5 w-4.5 text-red-700" />
                 </div>
-                <span>Email Admissions</span>
-              </button>
+                <span>Open Parent Portal</span>
+              </Link>
               <div className="pt-3 border-t border-slate-200">
-                <p className="text-xs text-slate-500 text-center">Mon–Sat · 8 AM – 7 PM</p>
+                <p className="text-xs text-slate-500 text-center">
+                  Call the admissions desk to confirm batch timings
+                </p>
               </div>
             </div>
           </div>

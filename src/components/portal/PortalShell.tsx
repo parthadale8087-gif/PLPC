@@ -5,20 +5,26 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   AlertTriangle,
+  Baby,
   Bell,
   BookOpen,
   CalendarCheck,
+  ClipboardList,
   CreditCard,
   FileSpreadsheet,
+  FileText,
   GraduationCap,
   KeyRound,
   LayoutDashboard,
   LogOut,
+  Megaphone,
   Menu,
   School,
   ShieldCheck,
+  TrendingUp,
   UserCheck,
   UserPlus,
+  Users,
   X,
 } from 'lucide-react';
 import { PlpcBrandLogo } from '@/components/brand/PlpcBrandLogo';
@@ -34,6 +40,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   dashboard: LayoutDashboard,
   admissions: UserPlus,
   teachers: UserCheck,
+  parents: Users,
   students: GraduationCap,
   fees: CreditCard,
   attendance: CalendarCheck,
@@ -43,6 +50,12 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   reports: FileSpreadsheet,
   password: KeyRound,
   security: ShieldCheck,
+  child: Baby,
+  results: ClipboardList,
+  papers: FileText,
+  progress: TrendingUp,
+  updates: Megaphone,
+  profile: UserCheck,
 };
 
 export const ROLE_NAV_ITEMS: Record<UserRole, NavItem[]> = {
@@ -50,6 +63,7 @@ export const ROLE_NAV_ITEMS: Record<UserRole, NavItem[]> = {
     { label: 'Overview', href: '/portal/admin', iconName: 'dashboard' },
     { label: 'Pending Admissions', href: '/portal/admin/admissions', iconName: 'admissions' },
     { label: 'Teachers & Assignments', href: '/portal/admin/teachers', iconName: 'teachers' },
+    { label: 'Parents & Child Links', href: '/portal/admin/parents', iconName: 'parents' },
     { label: 'Students Directory', href: '/portal/admin/students', iconName: 'students' },
     { label: 'Fees & Transactions', href: '/portal/admin/fees', iconName: 'fees' },
     { label: 'Attendance & Audits', href: '/portal/admin/attendance', iconName: 'attendance' },
@@ -61,7 +75,8 @@ export const ROLE_NAV_ITEMS: Record<UserRole, NavItem[]> = {
   teacher: [
     { label: 'Faculty Overview', href: '/portal/teacher', iconName: 'dashboard' },
     { label: 'Mark Attendance', href: '/portal/teacher/attendance', iconName: 'attendance' },
-    { label: 'Study Materials', href: '/portal/teacher/materials', iconName: 'materials' },
+    { label: 'Exam Marks Entry', href: '/portal/teacher/exams', iconName: 'results' },
+    { label: 'Study Materials & Papers', href: '/portal/teacher/materials', iconName: 'materials' },
     { label: 'Announcements', href: '/portal/teacher/announcements', iconName: 'announcements' },
   ],
   student: [
@@ -71,6 +86,17 @@ export const ROLE_NAV_ITEMS: Record<UserRole, NavItem[]> = {
     { label: 'Study Materials', href: '/portal/student/materials', iconName: 'materials' },
     { label: 'Announcements', href: '/portal/student/announcements', iconName: 'announcements' },
     { label: 'Profile & Password', href: '/portal/student/profile', iconName: 'password' },
+  ],
+  parent: [
+    { label: 'Dashboard', href: '/portal/parent', iconName: 'dashboard' },
+    { label: 'My Child', href: '/portal/parent/my-child', iconName: 'child' },
+    { label: 'Daily Attendance', href: '/portal/parent/attendance', iconName: 'attendance' },
+    { label: 'Examination Results', href: '/portal/parent/results', iconName: 'results' },
+    { label: 'Previous Test Papers', href: '/portal/parent/papers', iconName: 'papers' },
+    { label: 'Academic Progress', href: '/portal/parent/progress', iconName: 'progress' },
+    { label: 'Important Updates', href: '/portal/parent/updates', iconName: 'updates' },
+    { label: 'My Profile', href: '/portal/parent/profile', iconName: 'profile' },
+    { label: 'Change Password', href: '/portal/parent/change-password', iconName: 'password' },
   ],
 };
 
@@ -206,7 +232,7 @@ export function PortalShell({
               </span>
             </div>
             <Link
-              href="/login/student"
+              href={`/login/${role}`}
               onClick={async (e) => {
                 e.preventDefault();
                 await handleLogout();

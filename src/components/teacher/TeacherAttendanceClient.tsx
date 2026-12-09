@@ -148,6 +148,7 @@ export function TeacherAttendanceClient({
   }, [selectedBatchId, selectedSubjectId, sessionDate, mode, previewStudents]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetching roster updates state after async load
     loadRoster();
   }, [loadRoster]);
 

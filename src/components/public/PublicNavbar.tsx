@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Menu, X, Phone, MapPin, GraduationCap, Shield, BookOpenCheck, ArrowRight } from 'lucide-react';
+import { ChevronDown, Menu, X, Phone, MapPin, Shield, BookOpenCheck, ArrowRight, Users } from 'lucide-react';
 import { PlpcBrandLogo } from '@/components/brand/PlpcBrandLogo';
 
 export function PublicNavbar() {
@@ -26,21 +26,21 @@ export function PublicNavbar() {
       label: 'About Us', 
       href: '/#about',
       dropdown: [
-        { label: 'Our Vision & Mission', href: '/#about' },
-        { label: 'Director\'s Message', href: '/#director' },
-        { label: 'Our Faculty', href: '/#faculty' },
-        { label: 'Campus & Infrastructure', href: '/#campus' },
+        { label: 'About PLPC', href: '/#about' },
+        { label: 'Why Choose PLPC', href: '/#methodology' },
+        { label: 'Results & Achievements', href: '/#results' },
+        { label: 'Official Posters', href: '/#posters' },
       ]
     },
     { 
       label: 'Courses & Batches', 
       href: '/#courses',
       dropdown: [
-        { label: 'Foundation (8th-10th)', href: '/#courses?stream=Foundation' },
-        { label: 'JEE (Main + Advanced)', href: '/#courses?stream=JEE' },
-        { label: 'NEET-UG Medical', href: '/#courses?stream=NEET' },
-        { label: 'MHT-CET Engineering', href: '/#courses?stream=MHT-CET' },
-        { label: 'Repeater Batches', href: '/#courses?stream=Target' },
+        { label: 'Foundation (Std 5th–10th)', href: '/#courses?stream=Foundation' },
+        { label: 'IIT-JEE (11th & 12th)', href: '/#courses?stream=JEE' },
+        { label: 'NEET (11th & 12th)', href: '/#courses?stream=NEET' },
+        { label: 'MHT-CET (11th & 12th)', href: '/#courses?stream=MHT-CET' },
+        { label: 'Board (11th & 12th)', href: '/#courses?stream=Board' },
       ]
     },
     { label: 'Latur Pattern', href: '/#methodology' },
@@ -58,20 +58,20 @@ export function PublicNavbar() {
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-amber-400" />
-              <span>Latur Campus, Maharashtra</span>
+              <span>Gevrai Campus, Dist. Beed</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Phone className="h-3.5 w-3.5 text-amber-400" />
-              <span>Admissions: +91 2382-240-000</span>
+              <span>Admissions: +91 99217 50166</span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">
               Admissions Open · Session 2026–27
             </span>
           </div>
           <div className="flex items-center gap-4 text-[11px] font-medium">
-            <Link href="/login/student" className="hover:text-white transition-colors flex items-center gap-1.5">
-              <GraduationCap className="h-3.5 w-3.5" />
-              Student Login
+            <Link href="/login/parent" className="hover:text-white transition-colors flex items-center gap-1.5">
+              <Users className="h-3.5 w-3.5" />
+              Parent Login
             </Link>
             <span className="text-slate-600">|</span>
             <Link href="/login/teacher" className="hover:text-white transition-colors flex items-center gap-1.5">
@@ -169,15 +169,17 @@ export function PublicNavbar() {
               {portalMenuOpen && (
                 <div className="absolute right-0 top-full mt-2 w-72 rounded-xl border border-slate-200 bg-white p-2 shadow-lg animate-fade-in">
                   <Link
-                    href="/login/student"
+                    href="/login/parent"
                     className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-800 hover:bg-red-50 hover:text-red-800 transition-colors"
                   >
                     <div className="h-9 w-9 rounded-lg bg-red-100 flex items-center justify-center">
-                      <GraduationCap className="h-4.5 w-4.5 text-red-700" />
+                      <Users className="h-4.5 w-4.5 text-red-700" />
                     </div>
                     <div>
-                      <div className="font-semibold">Student Portal</div>
-                      <div className="text-[11px] text-slate-500">Attendance, Fees, Notes & Results</div>
+                      <div className="font-semibold">Parent Portal</div>
+                      <div className="text-[11px] text-slate-500">
+                        Attendance, Marks, Test Papers &amp; Progress
+                      </div>
                     </div>
                   </Link>
                   <Link
@@ -251,11 +253,11 @@ export function PublicNavbar() {
                 Portal Access
               </div>
               <Link
-                href="/login/student"
+                href="/login/parent"
                 onClick={() => setMobileOpen(false)}
                 className="block rounded-lg border border-slate-300 px-4 py-3 text-center text-sm font-semibold text-slate-900 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition-colors"
               >
-                Student Portal Login
+                Parent Portal Login
               </Link>
               <Link
                 href="/login/teacher"

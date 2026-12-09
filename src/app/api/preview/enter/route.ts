@@ -4,7 +4,7 @@ import { isPreviewModeAllowed, isSupabasePublicConfigured } from '@/lib/env';
 import { PREVIEW_ROLE_COOKIE } from '@/lib/auth/session';
 
 const previewSchema = z.object({
-  role: z.enum(['student', 'teacher', 'admin']),
+  role: z.enum(['student', 'teacher', 'admin', 'parent']),
 });
 
 export async function POST(request: NextRequest) {

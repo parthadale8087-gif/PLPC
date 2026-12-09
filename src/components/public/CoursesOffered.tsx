@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Users, Clock, Target, Award, Zap, Shield } from 'lucide-react';
+import { ArrowRight, BookOpen, Users, Target, Award, Zap } from 'lucide-react';
 import type { ClassRecord, BatchRecord } from '@/types/database';
 
 interface CoursesOfferedProps {
@@ -13,53 +13,83 @@ interface CoursesOfferedProps {
 const COURSE_CATEGORIES = [
   {
     stream: 'Foundation',
-    label: 'Foundation Courses (8th–10th)',
-    description: 'Strong conceptual base in Science & Mathematics for NTSE, Olympiads & future JEE/NEET preparation.',
+    label: 'Foundation Courses (Std 5th–10th)',
+    description:
+      'NCERT-based foundation teaching for school students, with concept clarity, regular tests and personal attention.',
     icon: BookOpen,
     color: 'from-emerald-500 to-teal-600',
     bgColor: 'bg-emerald-50 border-emerald-200',
     iconBg: 'bg-emerald-100 text-emerald-700',
-    features: ['NCERT + Advanced Concepts', 'Mental Ability & Logic (MAT)', 'Weekly Olympiad Pattern Tests', 'Foundation Bridge for JEE/NEET'],
+    features: [
+      'NCERT-based school syllabus',
+      'Digital board, PPT & animation support',
+      'Regular tests and revision',
+      'Foundation Plus for Std 6th–10th',
+    ],
   },
   {
     stream: 'JEE',
-    label: 'JEE Main + Advanced',
-    description: 'Two-year integrated program for XI & XII with Board + JEE excellence. Rigorous problem-solving & mock test series.',
+    label: '11th & 12th IIT-JEE',
+    description:
+      'Integrated 11th and 12th preparation for IIT-JEE with Board-aligned teaching and regular JEE-pattern practice.',
     icon: Target,
     color: 'from-orange-500 to-red-600',
     bgColor: 'bg-orange-50 border-orange-200',
     iconBg: 'bg-orange-100 text-orange-700',
-    features: ['Physics, Chemistry, Mathematics', 'JEE Advanced Level Practice', 'All India Test Series (AITS)', 'Rank Booster Workshops'],
+    features: [
+      'Physics, Chemistry & Mathematics',
+      'JEE-level problem practice',
+      'Regular JEE-pattern tests',
+      'Limited students per batch',
+    ],
   },
   {
     stream: 'NEET',
-    label: 'NEET-UG Medical',
-    description: 'NCERT line-by-line mastery with high-yield Biology, Physics & Chemistry drilling for top medical college admissions.',
+    label: '11th & 12th NEET',
+    description:
+      'NEET-focused teaching in Biology, Physics and Chemistry with NCERT-based preparation and regular tests.',
     icon: Award,
     color: 'from-green-500 to-emerald-600',
     bgColor: 'bg-green-50 border-green-200',
     iconBg: 'bg-green-100 text-green-700',
-    features: ['Biology (Botany + Zoology)', 'Physics & Chemistry for NEET', 'NEET Pattern Mock Tests', 'Medical Counseling Guidance'],
+    features: [
+      'Biology, Physics & Chemistry',
+      'NCERT-based preparation',
+      'Regular NEET-pattern tests',
+      'Personal doubt clearing',
+    ],
   },
   {
     stream: 'MHT-CET',
-    label: 'MHT-CET Engineering',
-    description: 'Maharashtra State Board + MHT-CET focused preparation for engineering & pharmacy admissions in top state colleges.',
+    label: '11th & 12th MHT-CET',
+    description:
+      'Maharashtra Board + MHT-CET preparation for engineering and pharmacy admissions, taught alongside 11th–12th studies.',
     icon: Zap,
     color: 'from-blue-500 to-indigo-600',
     bgColor: 'bg-blue-50 border-blue-200',
     iconBg: 'bg-blue-100 text-blue-700',
-    features: ['Board + CET Integrated Syllabus', 'Speed & Accuracy Training', 'Chapter-wise & Full Tests', 'CET Counseling Support'],
+    features: [
+      'Board + CET integrated syllabus',
+      'Chapter-wise and full tests',
+      'Speed and accuracy practice',
+      'Simple, easy-to-understand teaching',
+    ],
   },
   {
-    stream: 'Target',
-    label: 'Repeater / Target Batch',
-    description: 'Dedicated one-year rank booster for droppers & repeaters. Intensive revision, test series & personalized mentoring.',
+    stream: 'Board',
+    label: '11th & 12th Board',
+    description:
+      'Board-focused classroom teaching for 11th and 12th students, with study material and regular assessment.',
     icon: Users,
     color: 'from-purple-500 to-violet-600',
     bgColor: 'bg-purple-50 border-purple-200',
     iconBg: 'bg-purple-100 text-purple-700',
-    features: ['Complete Syllabus Revision', 'Advanced Problem Practice', 'Daily DPPs & Weekly Tests', 'Psychological Conditioning'],
+    features: [
+      'Science stream support (PCM/PCB)',
+      'Board exam answer writing',
+      'Regular tests and revision',
+      'Study material included',
+    ],
   },
 ];
 
@@ -85,7 +115,7 @@ export function CoursesOffered({ classes, batches }: CoursesOfferedProps) {
 
         {/* Course Cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {COURSE_CATEGORIES.map((course, i) => {
+          {COURSE_CATEGORIES.map((course) => {
             const courseClasses = classes.filter(c => c.stream === course.stream);
             const courseBatches = batches.filter(b => 
               courseClasses.some(cc => cc.id === b.class_id) && b.is_active
@@ -161,7 +191,7 @@ export function CoursesOffered({ classes, batches }: CoursesOfferedProps) {
             <ArrowRight className="h-5 w-5" />
           </Link>
           <p className="mt-4 text-sm text-slate-500">
-            Or <a href="/#contact" className="text-red-700 hover:text-red-800 underline">Contact Admissions Office</a> for personalized counseling
+            Or <Link href="/#contact" className="text-red-700 hover:text-red-800 underline">Contact Admissions Office</Link> for personalized counseling
           </p>
         </div>
       </div>

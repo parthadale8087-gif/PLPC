@@ -13,9 +13,15 @@ import {
 
 interface StudentAttendanceClientProps {
   items: AttendanceSessionItem[];
+  heading?: string;
+  description?: string;
 }
 
-export function StudentAttendanceClient({ items }: StudentAttendanceClientProps) {
+export function StudentAttendanceClient({
+  items,
+  heading = 'My Attendance Record',
+  description = 'Live session attendance percentage calculated strictly from faculty-recorded classes.',
+}: StudentAttendanceClientProps) {
   const initialDate = items[0]?.session_date
     ? new Date(items[0].session_date)
     : new Date();
@@ -43,6 +49,16 @@ export function StudentAttendanceClient({ items }: StudentAttendanceClientProps)
     );
   }, [items, viewYear, viewMonth, subjectFilter]);
 
+  const monthItems = useMemo(() => {
+    const monthPrefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+    return items.filter((i) => i.session_date.startsWith(monthPrefix));
+  }, [items, viewYear, viewMonth]);
+
+  const monthStats = useMemo(
+    () => calculateAttendanceStats(monthItems.map((i) => i.status)),
+    [monthItems]
+  );
+
   function stepMonth(delta: number) {
     const d = new Date(viewYear, viewMonth + delta, 1);
     setViewYear(d.getFullYear());
@@ -57,10 +73,8 @@ export function StudentAttendanceClient({ items }: StudentAttendanceClientProps)
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">My Attendance Record</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Live session attendance percentage calculated strictly from faculty-recorded classes.
-        </p>
+        <h1 className="text-2xl font-extrabold text-slate-900">{heading}</h1>
+        <p className="mt-1 text-sm text-slate-600">{description}</p>
       </div>
 
       {/* 4 Required KPI Cards */}
@@ -91,6 +105,57 @@ export function StudentAttendanceClient({ items }: StudentAttendanceClientProps)
           accent={stats.attendancePercentage >= 75 ? 'emerald' : 'amber'}
           hint={stats.attendancePercentage >= 75 ? 'Meets 75% benchmark' : 'Below 75% warning threshold'}
         />
+      </div>
+
+      {/* Monthly Summary */}
+      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-bold text-slate-900">
+            Monthly Attendance Summary — {monthTitle}
+          </h2>
+          <span className="text-[11px] font-semibold text-slate-500">
+            Based on officially recorded sessions
+          </span>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              Total Working Days
+            </div>
+            <div className="mt-1 text-xl font-extrabold text-slate-900">
+              {monthStats.totalClassesHeld}
+            </div>
+          </div>
+          <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+              Present Days
+            </div>
+            <div className="mt-1 text-xl font-extrabold text-emerald-900">
+              {monthStats.presentCount + monthStats.lateCount}
+            </div>
+            <div className="text-[10px] text-emerald-700">{monthStats.lateCount} marked late</div>
+          </div>
+          <div className="rounded-lg border border-red-200 bg-red-50/60 p-3">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-red-700">
+              Absent Days
+            </div>
+            <div className="mt-1 text-xl font-extrabold text-red-900">{monthStats.absentCount}</div>
+          </div>
+          <div className="rounded-lg border border-sky-200 bg-sky-50/60 p-3">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-sky-700">
+              Leave Days
+            </div>
+            <div className="mt-1 text-xl font-extrabold text-sky-900">{monthStats.onLeaveCount}</div>
+          </div>
+          <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-3">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
+              Attendance Percentage
+            </div>
+            <div className="mt-1 text-xl font-extrabold text-amber-900">
+              {monthStats.attendancePercentage}%
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Visual Breakdown & Subject-Wise Chart */}

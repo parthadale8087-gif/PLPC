@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'teacher' | 'student';
+export type UserRole = 'admin' | 'teacher' | 'student' | 'parent';
 
 export type AdmissionStatus = 'pending' | 'approved' | 'rejected';
 
@@ -247,6 +247,61 @@ export interface StudyMaterialRecord {
   uploaded_by: string;
   is_published: boolean;
   created_at: string;
+}
+
+export interface ParentRecord {
+  id: string;
+  profile_id: string;
+  full_name: string;
+  mobile: string;
+  email: string;
+  relationship: string | null;
+  is_active: boolean;
+  created_at: string;
+  updated_at?: string;
+}
+
+export interface ParentStudentLinkRecord {
+  id: string;
+  parent_id: string;
+  student_id: string;
+  relationship: string | null;
+  created_at: string;
+}
+
+export interface ExamResultRecord {
+  id: string;
+  student_id: string;
+  class_id: string;
+  batch_id: string;
+  subject_id: string;
+  exam_name: string;
+  exam_date: string;
+  academic_year: string;
+  max_marks: number;
+  obtained_marks: number;
+  remarks: string | null;
+  is_published: boolean;
+  created_by: string;
+  created_at: string;
+  updated_at?: string;
+  subject_name?: string;
+}
+
+export type NotificationCategory =
+  | 'attendance'
+  | 'result'
+  | 'paper'
+  | 'announcement';
+
+export interface PortalNotification {
+  key: string;
+  title: string;
+  content: string;
+  category: NotificationCategory;
+  created_at: string;
+  href: string;
+  isRead?: boolean;
 }
 
 export interface AnnouncementRecord {

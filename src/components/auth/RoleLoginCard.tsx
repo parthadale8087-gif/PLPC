@@ -13,6 +13,7 @@ import {
   Lock,
   ShieldCheck,
   UserCheck,
+  Users,
 } from 'lucide-react';
 import { PlpcBrandLogo } from '@/components/brand/PlpcBrandLogo';
 import type { UserRole } from '@/types/database';
@@ -45,6 +46,18 @@ const ROLE_UI: Record<
     securityNote:
       'Student credentials are issued strictly after Admin admission approval. First-time users must update their temporary password.',
     badgeText: 'Student Portal · PLPC ID Required',
+    accentClass: 'bg-red-700 hover:bg-red-800',
+  },
+  parent: {
+    title: 'Parent Portal Login',
+    subtitle:
+      "Stay connected with your child's daily attendance, examination performance, previous test papers, and academic updates.",
+    idLabel: 'Registered Mobile Number or Email',
+    idPlaceholder: 'e.g. 9890123450 or parent@email.com',
+    idType: 'text',
+    securityNote:
+      'Parent accounts are created and authorized by the institute administration. Public self-registration is disabled.',
+    badgeText: 'Parent Portal · Secure Child Access',
     accentClass: 'bg-red-700 hover:bg-red-800',
   },
   teacher: {
@@ -136,7 +149,14 @@ export function RoleLoginCard({
     }
   }
 
-  const RoleIcon = role === 'student' ? GraduationCap : role === 'teacher' ? UserCheck : ShieldCheck;
+  const RoleIcon =
+    role === 'parent'
+      ? Users
+      : role === 'student'
+      ? GraduationCap
+      : role === 'teacher'
+      ? UserCheck
+      : ShieldCheck;
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
@@ -177,9 +197,9 @@ export function RoleLoginCard({
               </div>
 
               <div className="flex flex-wrap gap-3 text-xs text-slate-400 pt-2 border-t border-slate-800">
-                {role !== 'student' && (
-                  <Link href="/login/student" className="hover:text-white">
-                    Student Login →
+                {role !== 'parent' && (
+                  <Link href="/login/parent" className="hover:text-white">
+                    Parent Login →
                   </Link>
                 )}
                 {role !== 'teacher' && (

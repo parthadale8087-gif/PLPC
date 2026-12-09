@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local dependency backup folders (e.g. "node_modules 12.50.55 AM").
+    "node_modules*/**",
   ]),
 ]);
 

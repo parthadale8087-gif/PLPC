@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { MapPin, Phone, Mail, Clock, Send, MessageCircle, Navigation, Users, Shield, CheckCircle2 } from 'lucide-react';
+import { MapPin, Phone, Clock, Send, MessageCircle, Navigation, Users, Shield, CheckCircle2 } from 'lucide-react';
 
 const contactInfo = [
   {
@@ -9,43 +9,44 @@ const contactInfo = [
     title: 'Campus Address',
     details: [
       'PRIME LATUR PATTERN CLASSES',
-      'Tuition Area, Near Shivaji Chowk',
-      'Latur, Maharashtra 413512',
+      'Main Branch: Near Old Bus Stand, Krishna Nagar, Gevrai',
+      'Branch 2: Siddhivinayak Colony, Mote Complex, Gevrai',
+      'Dist. Beed, Maharashtra',
     ],
-    link: 'https://maps.google.com/?q=PLPC+Latur+Maharashtra',
+    link: 'https://maps.google.com/?q=Prime+Latur+Pattern+Classes+Gevrai',
     linkText: 'Open in Maps',
   },
   {
     icon: Phone,
     title: 'Admissions Helpline',
     details: [
-      '+91 2382-240-000 (Landline)',
-      '+91 98220-00000 (Mobile/WhatsApp)',
-      'Mon–Sat: 8:00 AM – 7:00 PM',
-      'Sun: 10:00 AM – 2:00 PM',
+      '+91 99217 50166',
+      '+91 99228 52955',
+      '+91 97634 24165',
+      'Call or WhatsApp to confirm current batch timings',
     ],
-    link: 'tel:+912382240000',
+    link: 'tel:+919921750166',
     linkText: 'Call Now',
   },
   {
-    icon: Mail,
-    title: 'Email Us',
+    icon: Users,
+    title: 'Parent Portal Support',
     details: [
-      'admissions@plpc-latur.example',
-      'info@plpc-latur.example',
-      'support@plpc-latur.example',
-      'Response within 24 hours',
+      'Parent accounts are created by the institute',
+      'Track attendance, exam marks and test papers',
+      'Contact the office if your child link is missing',
+      'Public self-registration is disabled',
     ],
-    link: 'mailto:admissions@plpc-latur.example',
-    linkText: 'Send Email',
+    link: '/login/parent',
+    linkText: 'Open Parent Portal',
   },
 ];
 
-const officeHours = [
-  { day: 'Monday – Friday', time: '8:00 AM – 7:00 PM' },
-  { day: 'Saturday', time: '8:00 AM – 5:00 PM' },
-  { day: 'Sunday', time: '10:00 AM – 2:00 PM' },
-  { day: 'Public Holidays', time: 'Closed (Emergency: WhatsApp)' },
+const campusInfo = [
+  { day: 'Main Branch', time: 'Near Old Bus Stand, Krishna Nagar, Gevrai' },
+  { day: 'Branch 2', time: 'Siddhivinayak Colony, Mote Complex, Gevrai' },
+  { day: 'Admissions Desk', time: 'Call +91 99217 50166' },
+  { day: 'Parent Portal', time: 'Available 24×7 for linked parents' },
 ];
 
 const faqs = [
@@ -55,11 +56,11 @@ const faqs = [
   },
   {
     q: 'What is the Latur Pattern methodology?',
-    a: 'It\'s our signature analytical testing system with daily practice problems (DPPs), weekly cumulative OMR/CBT tests, and detailed performance analytics — proven to build speed, accuracy, and conceptual depth.',
+    a: 'It is our analytical teaching and testing approach, built around concept clarity, regular practice, periodic tests and detailed performance review to improve speed and accuracy.',
   },
   {
-    q: 'Are student accounts created automatically?',
-    a: 'No. All student accounts are created ONLY after Admin approval of admission applications. Students receive a unique PLPC Student ID (e.g., PLPC-2026-0001) and temporary password, which must be changed on first login.',
+    q: 'How do parents get portal access?',
+    a: 'There is no public parent self-registration. After admission and verification of the student record, the institute creates the parent account, links the child, and shares the login credentials. A temporary password must be changed on first login.',
   },
   {
     q: 'Can teachers register themselves?',
@@ -70,8 +71,8 @@ const faqs = [
     a: 'Online: Razorpay (UPI, Debit/Credit Cards, Net Banking). Offline: Cash, UPI QR, Bank Transfer (NEFT/RTGS/IMPS), Cheque/DD. All payments are verified and receipted through our digital platform.',
   },
   {
-    q: 'Is there a demo/preview of the student portal?',
-    a: 'Yes. Visit the Student Login page and click "Inspect Student Dashboard UI (Non-Auth Preview)" to explore the interface without credentials. Requires Supabase connection for live data.',
+    q: 'Is there a demo/preview of the parent portal?',
+    a: 'Yes. Visit the Parent Login page and click "Preview Parent Dashboard (Sample Data)" to explore attendance, marks, and test paper screens without credentials. Live data requires a registered parent account created by the institute.',
   },
 ];
 
@@ -91,7 +92,7 @@ export function ContactSection() {
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed">
             Have questions about admissions, courses, or our methodology? Our admissions team is here to help. 
-            Visit our campus, call us, or send a message — we\'ll respond within 24 hours.
+            Visit our campus, call us, or send a message — we&apos;ll respond within 24 hours.
           </p>
         </div>
 
@@ -133,31 +134,31 @@ export function ContactSection() {
           ))}
         </div>
 
-        {/* Office Hours & FAQs */}
+        {/* Campus Info & FAQs */}
         <div className="grid lg:grid-cols-2 gap-8 mb-16">
-          {/* Office Hours */}
+          {/* Campus & Admission Desk */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-xs">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-10 w-10 rounded-xl bg-red-100 flex items-center justify-center">
                 <Clock className="h-5 w-5 text-red-700" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">Office Hours</h3>
+              <h3 className="text-lg font-bold text-slate-900">Campus &amp; Admission Desk</h3>
             </div>
             <div className="space-y-3">
-              {officeHours.map((hour, i) => (
-                <div 
-                  key={hour.day} 
-                  className="flex items-center justify-between p-3 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors"
+              {campusInfo.map((info) => (
+                <div
+                  key={info.day}
+                  className="flex items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors"
                 >
-                  <span className="font-medium text-slate-900">{hour.day}</span>
-                  <span className="text-slate-600">{hour.time}</span>
+                  <span className="font-medium text-slate-900">{info.day}</span>
+                  <span className="text-slate-600 text-right">{info.time}</span>
                 </div>
               ))}
             </div>
             <div className="mt-6 p-4 rounded-lg bg-amber-50 border border-amber-200">
               <p className="text-sm text-amber-900 flex items-center gap-2">
                 <Shield className="h-4 w-4" />
-                Admissions office open on all working days. For urgent queries outside hours, use WhatsApp.
+                Please call the admissions desk to confirm current batch timings and availability.
               </p>
             </div>
           </div>
@@ -184,7 +185,7 @@ export function ContactSection() {
                 </div>
               </a>
               <a
-                href="https://wa.me/912382240000"
+                href="https://wa.me/919921750166"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 p-4 rounded-xl bg-green-50 border border-green-100 hover:bg-green-100 hover:border-green-200 transition-colors"
@@ -200,19 +201,19 @@ export function ContactSection() {
                 </div>
               </a>
               <a
-                href="/login/student"
+                href="/login/parent"
                 className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 transition-colors"
               >
                 <div className="h-10 w-10 rounded-lg bg-slate-600 flex items-center justify-center">
                   <Shield className="h-5 w-5 text-white" />
                 </div>
                 <div>
-                  <div className="font-semibold text-slate-900">Student Login</div>
+                  <div className="font-semibold text-slate-900">Parent Login</div>
                   <div className="text-xs text-slate-500">Access portal</div>
                 </div>
               </a>
               <a
-                href="https://maps.google.com/?q=PLPC+Latur+Maharashtra"
+                href="https://maps.google.com/?q=Prime+Latur+Pattern+Classes+Gevrai"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 p-4 rounded-xl bg-blue-50 border border-blue-100 hover:bg-blue-100 hover:border-blue-200 transition-colors"
@@ -266,10 +267,11 @@ export function ContactSection() {
             <div className="absolute inset-0 flex items-center justify-center bg-slate-100">
               <div className="text-center text-slate-500">
                 <MapPin className="h-12 w-12 mx-auto mb-3 text-slate-300" />
-                <p className="text-lg font-medium text-slate-600">PLPC Campus Location</p>
-                <p className="text-sm mt-1">Tuition Area, Near Shivaji Chowk, Latur, Maharashtra 413512</p>
+                <p className="text-lg font-medium text-slate-600">PLPC Gevrai Campus</p>
+                <p className="text-sm mt-1">Main Branch: Near Old Bus Stand, Krishna Nagar, Gevrai, Dist. Beed</p>
+                <p className="text-sm mt-1">Branch 2: Siddhivinayak Colony, Mote Complex, Gevrai</p>
                 <a
-                  href="https://maps.google.com/?q=PLPC+Latur+Maharashtra"
+                  href="https://maps.google.com/?q=Prime+Latur+Pattern+Classes+Gevrai"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 mt-4 text-red-700 font-semibold hover:text-red-800"
@@ -280,7 +282,7 @@ export function ContactSection() {
               </div>
             </div>
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.123456789!2d76.5678!3d18.4123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c1234567890%3A0xabcdef123456789!2sPrime%20Latur%20Pattern%20Classes!5e0!3m2!1sen!2sin!4v1234567890"
+              src="https://maps.google.com/maps?q=Prime+Latur+Pattern+Classes+Gevrai&output=embed"
               className="absolute inset-0 w-full h-full border-0 opacity-0 pointer-events-none"
               allowFullScreen
               loading="lazy"

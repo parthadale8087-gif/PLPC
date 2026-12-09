@@ -1,15 +1,12 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { PlpcBrandLogo } from '@/components/brand/PlpcBrandLogo';
-import { Lock, MapPin, Phone, Mail, Globe, ArrowRight, Shield, Award, GraduationCap, Users } from 'lucide-react';
+import { Lock, MapPin, Phone, ArrowRight, Shield, Award, GraduationCap, Users } from 'lucide-react';
 
 export function PublicFooter() {
-  const [year, setYear] = useState(2026);
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+  const year = new Date().getFullYear();
 
   const footerLinks = {
     quickLinks: [
@@ -18,38 +15,38 @@ export function PublicFooter() {
       { label: 'Courses & Batches', href: '/#courses' },
       { label: 'Latur Pattern', href: '/#methodology' },
       { label: 'Results', href: '/#results' },
+      { label: 'Official Posters', href: '/#posters' },
       { label: 'Notices', href: '/#announcements' },
       { label: 'Admissions', href: '/admissions' },
       { label: 'Contact', href: '/#contact' },
     ],
     courses: [
-      { label: 'Foundation (8th-10th)', href: '/#courses?stream=Foundation' },
-      { label: 'JEE Main + Advanced', href: '/#courses?stream=JEE' },
-      { label: 'NEET-UG Medical', href: '/#courses?stream=NEET' },
-      { label: 'MHT-CET Engineering', href: '/#courses?stream=MHT-CET' },
-      { label: 'Repeater / Target Batch', href: '/#courses?stream=Target' },
+      { label: 'Foundation (Std 5th–10th)', href: '/#courses?stream=Foundation' },
+      { label: 'IIT-JEE (11th & 12th)', href: '/#courses?stream=JEE' },
+      { label: 'NEET (11th & 12th)', href: '/#courses?stream=NEET' },
+      { label: 'MHT-CET (11th & 12th)', href: '/#courses?stream=MHT-CET' },
+      { label: 'Board (11th & 12th)', href: '/#courses?stream=Board' },
     ],
     portals: [
-      { label: 'Student Portal Login', href: '/login/student', icon: GraduationCap },
+      { label: 'Parent Portal Login', href: '/login/parent', icon: Users },
       { label: 'Faculty / Teacher Login', href: '/login/teacher', icon: Users },
       { label: 'Admin Management Console', href: '/login/admin', icon: Shield },
       { label: 'Online Admission Form', href: '/admissions', icon: Award },
     ],
     contact: [
-      { icon: MapPin, text: 'Tuition Area, Near Shivaji Chowk, Latur, Maharashtra 413512' },
-      { icon: Phone, text: '+91 2382-240-000', link: 'tel:+912382240000' },
-      { icon: Phone, text: '+91 98220-00000 (WhatsApp)', link: 'https://wa.me/912382240000' },
-      { icon: Mail, text: 'admissions@plpc-latur.example', link: 'mailto:admissions@plpc-latur.example' },
-      { icon: Mail, text: 'support@plpc-latur.example', link: 'mailto:support@plpc-latur.example' },
+      {
+        icon: MapPin,
+        text: 'Main Branch: Near Old Bus Stand, Krishna Nagar, Gevrai, Dist. Beed',
+      },
+      {
+        icon: MapPin,
+        text: 'Branch 2: Siddhivinayak Colony, Mote Complex, Gevrai',
+      },
+      { icon: Phone, text: '+91 99217 50166', link: 'tel:+919921750166' },
+      { icon: Phone, text: '+91 99228 52955', link: 'tel:+919922852955' },
+      { icon: Phone, text: '+91 97634 24165', link: 'tel:+919763424165' },
     ],
   };
-
-  const socialLinks = [
-    { icon: Globe, href: 'https://facebook.com/plpclatur', label: 'Facebook' },
-    { icon: Globe, href: 'https://twitter.com/plpclatur', label: 'Twitter' },
-    { icon: Globe, href: 'https://instagram.com/plpclatur', label: 'Instagram' },
-    { icon: Globe, href: 'https://youtube.com/plpclatur', label: 'YouTube' },
-  ];
 
   return (
     <footer id="contact" className="bg-slate-950 text-slate-300 border-t border-slate-800" role="contentinfo">
@@ -65,22 +62,6 @@ export function PublicFooter() {
             <div className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/90 px-3 py-2 text-xs text-amber-300">
               <Lock className="h-3.5 w-3.5 shrink-0" />
               <span>Strict Admin-Controlled Accounts · Verified Fees</span>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center gap-3 pt-2">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:border-red-500 hover:bg-red-900/30 hover:text-red-400 transition-all duration-300"
-                  aria-label={social.label}
-                >
-                  <social.icon className="h-5 w-5" />
-                </a>
-              ))}
             </div>
           </div>
 
