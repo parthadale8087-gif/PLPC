@@ -155,57 +155,34 @@ export function AdminTeachersClient({
     setError(null);
     setSubmitting(true);
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
-      const temporaryPassword = password || generateTempPassword();
-      const finalTeacherCode = teacherCode || getNextTeacherCode();
-
-      const teacherId = generateId('tch');
-      const assignmentDetails = assignments.map((a, idx) => {
-        const cls = classes.find(c => c.id === a.classId);
-        const bat = batches.find(b => b.id === a.batchId);
-        const sub = subjects.find(s => s.id === a.subjectId);
-        return {
-          id: generateId(`ta-${idx}`),
-          teacher_id: teacherId,
-          class_id: a.classId,
-          batch_id: a.batchId,
-          subject_id: a.subjectId,
-          class_name: cls?.name,
-          batch_name: bat?.name,
-          subject_name: sub?.name,
-        };
+      const response = await fetch('/api/admin/teachers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName,
+          mobile,
+          email,
+          teacherCode,
+          qualification,
+          password,
+          assignments,
+        }),
       });
 
-      const newTeacher: TeacherWithAssignments = {
-        id: teacherId,
-        teacher_code: finalTeacherCode,
-        full_name: fullName,
-        mobile,
-        email,
-        qualification,
-        is_active: true,
-        created_at: new Date().toISOString(),
-        profile_id: generateId('profile'),
-        class_id: assignments[0].classId,
-        class_name: classes.find(c => c.id === assignments[0].classId)?.name ?? '',
-        division: batches.find(b => b.id === assignments[0].batchId)?.name?.split(' ')[1] ?? 'A',
-        batch_id: assignments[0].batchId,
-        batch_name: batches.find(b => b.id === assignments[0].batchId)?.name ?? '',
-        subject_id: assignments[0].subjectId,
-        subject_name: subjects.find(s => s.id === assignments[0].subjectId)?.name ?? '',
-        assignments: assignmentDetails,
-        teacher_assignments: assignmentDetails,
-      };
+      const data = await response.json();
 
-      setTeachers(prev => [...prev, newTeacher]);
+      if (!response.ok) {
+        setError(data.error || 'Could not create teacher account.');
+        return;
+      }
+
+      router.refresh();
 
       setCreatedCredentials({
         fullName,
-        teacherCode: finalTeacherCode,
-        temporaryPassword,
-        dispatchSummary: `Teacher assigned to: ${assignmentDetails.map(a => `${a.class_name} ${a.batch_name} - ${a.subject_name}`).join(', ')}`,
+        teacherCode: data.credentials.teacherCode,
+        temporaryPassword: data.credentials.temporaryPassword,
+        dispatchSummary: data.dispatch?.summary ?? '',
       });
 
       // Reset form

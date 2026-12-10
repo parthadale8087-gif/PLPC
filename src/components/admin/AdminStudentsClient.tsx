@@ -136,7 +136,7 @@ export function AdminStudentsClient({
     return `PLPC-STU-2026-${String(maxSeq + 1).padStart(4, '0')}`;
   }
 
-  function handleCreateStudent(e: React.FormEvent) {
+  async function handleCreateStudent(e: React.FormEvent) {
     e.preventDefault();
     setCreateError(null);
     
@@ -167,64 +167,71 @@ export function AdminStudentsClient({
     }
 
     setCreating(true);
-    
-    // Simulate API call delay
-    setTimeout(() => {
-      const studentCode = generateStudentCode();
-      const temporaryPassword = generateTempPassword();
-      const classInfo = classes.find(c => c.id === formData.class_id);
-      const batchInfo = batches.find(b => b.id === formData.batch_id);
-      const divisionName = formData.division;
+    setCreateError(null);
 
-      const newStudent: StudentRow = {
-        id: `stu-${Date.now()}`,
-        student_code: studentCode,
-        full_name: formData.full_name,
-        date_of_birth: formData.date_of_birth,
-        mobile: formData.mobile,
-        parent_name: formData.parent_name,
-        parent_mobile: formData.parent_mobile,
-        email: formData.email || `${formData.full_name.toLowerCase().replace(/\s+/g, '.')}@student.plpc.in`,
-        address: formData.address,
-        school_name: formData.school_name,
-        class_id: formData.class_id,
-        class_name: classInfo?.name || formData.class_id,
-        division: formData.division,
-        roll_number: rollNum,
-        batch_id: formData.batch_id,
-        batch_name: batchInfo?.name || formData.batch_id,
-        academic_year: formData.academic_year,
-        is_active: true,
-        admitted_at: new Date().toISOString().split('T')[0],
-        profile_id: `profile-${Date.now()}`,
-        admission_application_id: null,
-      };
+    try {
+      const response = await fetch('/api/admin/students', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
 
-      setStudents(prev => [...prev, newStudent]);
+      const data = await response.json();
+
+      if (!response.ok) {
+        setCreateError(data.error || 'Failed to create student account.');
+        return;
+      }
+
+      // Refresh the student list
+      router.refresh();
+      
+      // Show credentials from API response
       setCreatedStudent({
-        student: newStudent,
-        temporaryPassword,
+        student: {
+          id: '',
+          student_code: data.studentCode,
+          full_name: formData.full_name,
+          date_of_birth: '',
+          mobile: '',
+          parent_name: '',
+          parent_mobile: '',
+          email: '',
+          address: '',
+          school_name: formData.school_name,
+          class_id: '',
+          class_name: classes.find(c => c.id === formData.class_id)?.name || '',
+          division: formData.division,
+          roll_number: parseInt(formData.roll_number),
+          batch_id: '',
+          batch_name: '',
+          academic_year: formData.academic_year,
+          is_active: true,
+          admitted_at: '',
+          profile_id: '',
+          admission_application_id: null,
+        } as StudentRow,
+        temporaryPassword: data.temporaryPassword,
         credentialsCard: `
 PRIME LATUR PATTERN CLASSES (PLPC)
 Gevrai, Dist. Beed, Maharashtra
 
 STUDENT CREDENTIAL CARD
 -------------------------
-Student Name: ${newStudent.full_name}
-Student ID: ${newStudent.student_code}
-Temporary Password: ${temporaryPassword}
-Standard: ${newStudent.class_name}
-Division: ${newStudent.division}
-Roll Number: ${newStudent.roll_number}
-School: ${newStudent.school_name}
-Academic Year: ${newStudent.academic_year}
+Student Name: ${formData.full_name}
+Student ID: ${data.studentCode}
+Temporary Password: ${data.temporaryPassword}
+Standard: ${classes.find(c => c.id === formData.class_id)?.name || ''}
+Division: ${formData.division}
+Roll Number: ${formData.roll_number}
+School: ${formData.school_name}
+Academic Year: ${formData.academic_year}
 -------------------------
 Please change password on first login.
 Login at: /login/student
         `.trim(),
       });
       setShowCreateForm(false);
-      setCreating(false);
       
       // Reset form
       setFormData({
@@ -243,7 +250,11 @@ Login at: /login/student
         batch_id: '',
         photograph: '',
       });
-    }, 1000);
+    } catch {
+      setCreateError('Network error while creating student account.');
+    } finally {
+      setCreating(false);
+    }
   }
 
   function handleToggleActive(student: StudentRow) {
