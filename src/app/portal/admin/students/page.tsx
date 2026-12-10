@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { requirePortalSession } from '@/lib/auth/session';
-import { loadAdminDashboardData } from '@/lib/data/portal-loaders';
 import { AdminStudentsClient } from '@/components/admin/AdminStudentsClient';
+import { loadAdminDashboardData } from '@/lib/data/portal-loaders';
 
-export default async function AdminStudentsPage() {
+async function AdminStudentsContent() {
   const session = await requirePortalSession('admin');
   const data = await loadAdminDashboardData(session);
 
@@ -14,5 +14,13 @@ export default async function AdminStudentsPage() {
       classes={data.classes}
       batches={data.batches}
     />
+  );
+}
+
+export default function AdminStudentsPage() {
+  return (
+    <Suspense fallback={<div className="space-y-6 p-6"><div className="h-8 bg-slate-200 rounded w-1/4 animate-pulse" /></div>}>
+      <AdminStudentsContent />
+    </Suspense>
   );
 }

@@ -142,10 +142,10 @@ export function HeroSection({ classes, batches, supabaseConfigured }: HeroSectio
 
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden" aria-labelledby="hero-heading">
-      {/* Background Image with Overlay */}
+      {/* Background Image with Overlay - Using PLPC Campus Image */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" 
-             style={{ backgroundImage: 'url("/images/hero-bg-optimized.png")' }} />
+             style={{ backgroundImage: 'url("/images/uploaded/image1.png")' }} />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-900/90 to-slate-900/70" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(185,28,28,0.15)_0%,transparent_60%)]" />
       </div>

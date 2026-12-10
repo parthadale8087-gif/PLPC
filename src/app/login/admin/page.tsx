@@ -1,11 +1,10 @@
 import React, { Suspense } from 'react';
 import { isPreviewModeAllowed, isSupabasePublicConfigured } from '@/lib/env';
-import { RoleLoginCard } from '@/components/auth/RoleLoginCard';
+import { AdminLoginCard } from '@/components/auth/AdminLoginCard';
 
 function AdminLoginContent() {
   return (
-    <RoleLoginCard
-      role="admin"
+    <AdminLoginCard
       supabaseConfigured={isSupabasePublicConfigured()}
       previewAllowed={isPreviewModeAllowed()}
     />
