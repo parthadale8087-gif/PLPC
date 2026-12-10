@@ -1,9 +1,21 @@
-import { redirect } from 'next/navigation';
+import React, { Suspense } from 'react';
+import { isPreviewModeAllowed, isSupabasePublicConfigured } from '@/lib/env';
+import { RoleLoginCard } from '@/components/auth/RoleLoginCard';
 
-/**
- * The former Student Login has been replaced by the Parent Portal.
- * Keeping this redirect prevents stale bookmarks or links from breaking.
- */
-export default function StudentLoginRedirectPage() {
-  redirect('/login/parent');
+function StudentLoginContent() {
+  return (
+    <RoleLoginCard
+      role="student"
+      supabaseConfigured={isSupabasePublicConfigured()}
+      previewAllowed={isPreviewModeAllowed()}
+    />
+  );
+}
+
+export default function StudentLoginPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading Student Login...</div>}>
+      <StudentLoginContent />
+    </Suspense>
+  );
 }

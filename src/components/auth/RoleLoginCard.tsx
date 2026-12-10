@@ -48,18 +48,6 @@ const ROLE_UI: Record<
     badgeText: 'Student Portal · PLPC ID Required',
     accentClass: 'bg-red-700 hover:bg-red-800',
   },
-  parent: {
-    title: 'Parent Portal Login',
-    subtitle:
-      "Stay connected with your child's daily attendance, examination performance, previous test papers, and academic updates.",
-    idLabel: 'Registered Mobile Number or Email',
-    idPlaceholder: 'e.g. 9890123450 or parent@email.com',
-    idType: 'text',
-    securityNote:
-      'Parent accounts are created and authorized by the institute administration. Public self-registration is disabled.',
-    badgeText: 'Parent Portal · Secure Child Access',
-    accentClass: 'bg-red-700 hover:bg-red-800',
-  },
   teacher: {
     title: 'Faculty / Teacher Login',
     subtitle: 'Manage assigned classes, take batch attendance, and upload study materials.',
@@ -150,9 +138,7 @@ export function RoleLoginCard({
   }
 
   const RoleIcon =
-    role === 'parent'
-      ? Users
-      : role === 'student'
+    role === 'student'
       ? GraduationCap
       : role === 'teacher'
       ? UserCheck
@@ -197,11 +183,6 @@ export function RoleLoginCard({
               </div>
 
               <div className="flex flex-wrap gap-3 text-xs text-slate-400 pt-2 border-t border-slate-800">
-                {role !== 'parent' && (
-                  <Link href="/login/parent" className="hover:text-white">
-                    Parent Login →
-                  </Link>
-                )}
                 {role !== 'teacher' && (
                   <Link href="/login/teacher" className="hover:text-white">
                     Teacher Login →

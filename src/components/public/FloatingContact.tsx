@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { MessageCircle, Phone, X, HelpCircle, Zap } from 'lucide-react';
+import { MessageCircle, Phone, X, HelpCircle, Zap, GraduationCap } from 'lucide-react';
 
 export function FloatingContact() {
   const [chatOpen, setChatOpen] = useState(false);
@@ -157,13 +157,13 @@ export function FloatingContact() {
                 <span>Call: +91 99217 50166</span>
               </button>
               <Link
-                href="/login/parent"
+                href="/login/student"
                 className="w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-red-50 hover:text-red-700 transition-colors"
               >
                 <div className="h-8 w-8 rounded-lg bg-red-100 flex items-center justify-center">
-                  <Zap className="h-4.5 w-4.5 text-red-700" />
+                  <GraduationCap className="h-4.5 w-4.5 text-red-700" />
                 </div>
-                <span>Open Parent Portal</span>
+                <span>Open Student Portal</span>
               </Link>
               <div className="pt-3 border-t border-slate-200">
                 <p className="text-xs text-slate-500 text-center">

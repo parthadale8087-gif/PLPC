@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Menu, X, Phone, MapPin, Shield, BookOpenCheck, ArrowRight, Users } from 'lucide-react';
+import { ChevronDown, Menu, X, Phone, MapPin, Shield, BookOpenCheck, ArrowRight, Users, GraduationCap } from 'lucide-react';
 import { PlpcBrandLogo } from '@/components/brand/PlpcBrandLogo';
 
 export function PublicNavbar() {
@@ -69,9 +69,9 @@ export function PublicNavbar() {
             </span>
           </div>
           <div className="flex items-center gap-4 text-[11px] font-medium">
-            <Link href="/login/parent" className="hover:text-white transition-colors flex items-center gap-1.5">
-              <Users className="h-3.5 w-3.5" />
-              Parent Login
+            <Link href="/login/student" className="hover:text-white transition-colors flex items-center gap-1.5">
+              <GraduationCap className="h-3.5 w-3.5" />
+              Student Login
             </Link>
             <span className="text-slate-600">|</span>
             <Link href="/login/teacher" className="hover:text-white transition-colors flex items-center gap-1.5">
@@ -169,16 +169,16 @@ export function PublicNavbar() {
               {portalMenuOpen && (
                 <div className="absolute right-0 top-full mt-2 w-72 rounded-xl border border-slate-200 bg-white p-2 shadow-lg animate-fade-in">
                   <Link
-                    href="/login/parent"
+                    href="/login/student"
                     className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-slate-800 hover:bg-red-50 hover:text-red-800 transition-colors"
                   >
                     <div className="h-9 w-9 rounded-lg bg-red-100 flex items-center justify-center">
-                      <Users className="h-4.5 w-4.5 text-red-700" />
+                      <GraduationCap className="h-4.5 w-4.5 text-red-700" />
                     </div>
                     <div>
-                      <div className="font-semibold">Parent Portal</div>
+                      <div className="font-semibold">Student Portal</div>
                       <div className="text-[11px] text-slate-500">
-                        Attendance, Marks, Test Papers &amp; Progress
+                        Attendance, Materials, Fees &amp; Payments
                       </div>
                     </div>
                   </Link>
@@ -253,11 +253,11 @@ export function PublicNavbar() {
                 Portal Access
               </div>
               <Link
-                href="/login/parent"
+                href="/login/student"
                 onClick={() => setMobileOpen(false)}
                 className="block rounded-lg border border-slate-300 px-4 py-3 text-center text-sm font-semibold text-slate-900 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition-colors"
               >
-                Parent Portal Login
+                Student Portal Login
               </Link>
               <Link
                 href="/login/teacher"

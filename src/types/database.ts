@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'teacher' | 'student' | 'parent';
+export type UserRole = 'admin' | 'teacher' | 'student';
 
 export type AdmissionStatus = 'pending' | 'approved' | 'rejected';
 
@@ -246,26 +246,6 @@ export interface StudyMaterialRecord {
   mime_type: string;
   uploaded_by: string;
   is_published: boolean;
-  created_at: string;
-}
-
-export interface ParentRecord {
-  id: string;
-  profile_id: string;
-  full_name: string;
-  mobile: string;
-  email: string;
-  relationship: string | null;
-  is_active: boolean;
-  created_at: string;
-  updated_at?: string;
-}
-
-export interface ParentStudentLinkRecord {
-  id: string;
-  parent_id: string;
-  student_id: string;
-  relationship: string | null;
   created_at: string;
 }
 

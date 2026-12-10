@@ -5,7 +5,7 @@ import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 const forgotSchema = z.object({
-  role: z.enum(['student', 'teacher', 'admin', 'parent']),
+  role: z.enum(['student', 'teacher', 'admin']),
   identifier: z.string().trim().min(3),
 });
 
@@ -45,23 +45,6 @@ export async function POST(request: NextRequest) {
         .eq('student_code', identifier.toUpperCase())
         .maybeSingle();
       if (data?.is_active) email = data.email;
-    } else if (role === 'parent') {
-      if (identifier.includes('@')) {
-        const { data } = await admin
-          .from('profiles')
-          .select('email, is_active')
-          .eq('email', identifier.toLowerCase())
-          .eq('role', 'parent')
-          .maybeSingle();
-        if (data?.is_active) email = data.email;
-      } else {
-        const { data } = await admin
-          .from('parents')
-          .select('email, is_active')
-          .eq('mobile', identifier.trim())
-          .maybeSingle();
-        if (data?.is_active) email = data.email;
-      }
     } else {
       const { data } = await admin
         .from('profiles')

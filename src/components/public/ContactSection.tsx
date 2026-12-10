@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { MapPin, Phone, Clock, Send, MessageCircle, Navigation, Users, Shield, CheckCircle2 } from 'lucide-react';
+import { MapPin, Phone, Clock, Send, MessageCircle, Navigation, Users, Shield, CheckCircle2, GraduationCap } from 'lucide-react';
 
 const contactInfo = [
   {
@@ -30,15 +30,15 @@ const contactInfo = [
   },
   {
     icon: Users,
-    title: 'Parent Portal Support',
+    title: 'Student Portal Support',
     details: [
-      'Parent accounts are created by the institute',
+      'Student accounts are created by the institute',
       'Track attendance, exam marks and test papers',
-      'Contact the office if your child link is missing',
+      'Contact the office if your account needs assistance',
       'Public self-registration is disabled',
     ],
-    link: '/login/parent',
-    linkText: 'Open Parent Portal',
+    link: '/login/student',
+    linkText: 'Open Student Portal',
   },
 ];
 
@@ -46,7 +46,7 @@ const campusInfo = [
   { day: 'Main Branch', time: 'Near Old Bus Stand, Krishna Nagar, Gevrai' },
   { day: 'Branch 2', time: 'Siddhivinayak Colony, Mote Complex, Gevrai' },
   { day: 'Admissions Desk', time: 'Call +91 99217 50166' },
-  { day: 'Parent Portal', time: 'Available 24×7 for linked parents' },
+  { day: 'Student Portal', time: 'Available 24×7 for enrolled students' },
 ];
 
 const faqs = [
@@ -59,8 +59,8 @@ const faqs = [
     a: 'It is our analytical teaching and testing approach, built around concept clarity, regular practice, periodic tests and detailed performance review to improve speed and accuracy.',
   },
   {
-    q: 'How do parents get portal access?',
-    a: 'There is no public parent self-registration. After admission and verification of the student record, the institute creates the parent account, links the child, and shares the login credentials. A temporary password must be changed on first login.',
+    q: 'How do students get portal access?',
+    a: 'Student accounts are created by the institute after admission approval. Students receive their Student ID (e.g., PLPC-2026-0001) and a temporary password, which must be changed on first login. There is no public student self-registration.',
   },
   {
     q: 'Can teachers register themselves?',
@@ -71,8 +71,8 @@ const faqs = [
     a: 'Online: Razorpay (UPI, Debit/Credit Cards, Net Banking). Offline: Cash, UPI QR, Bank Transfer (NEFT/RTGS/IMPS), Cheque/DD. All payments are verified and receipted through our digital platform.',
   },
   {
-    q: 'Is there a demo/preview of the parent portal?',
-    a: 'Yes. Visit the Parent Login page and click "Preview Parent Dashboard (Sample Data)" to explore attendance, marks, and test paper screens without credentials. Live data requires a registered parent account created by the institute.',
+    q: 'Is there a demo/preview of the student portal?',
+    a: 'Yes. Visit the Student Login page and click "Preview Student Dashboard (Sample Data)" to explore attendance, marks, and test paper screens without credentials. Live data requires a registered student account created by the institute.',
   },
 ];
 
@@ -201,14 +201,14 @@ export function ContactSection() {
                 </div>
               </a>
               <a
-                href="/login/parent"
+                href="/login/student"
                 className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 transition-colors"
               >
-                <div className="h-10 w-10 rounded-lg bg-slate-600 flex items-center justify-center">
-                  <Shield className="h-5 w-5 text-white" />
+                <div className="h-10 w-10 rounded-lg bg-red-600 flex items-center justify-center">
+                  <GraduationCap className="h-5 w-5 text-white" />
                 </div>
                 <div>
-                  <div className="font-semibold text-slate-900">Parent Login</div>
+                  <div className="font-semibold text-slate-900">Student Login</div>
                   <div className="text-xs text-slate-500">Access portal</div>
                 </div>
               </a>

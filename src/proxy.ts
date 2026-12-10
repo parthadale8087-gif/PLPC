@@ -6,7 +6,6 @@ const PORTAL_PREFIX_ROLES: Array<{ prefix: string; loginPath: string }> = [
   { prefix: '/portal/admin', loginPath: '/login/admin' },
   { prefix: '/portal/teacher', loginPath: '/login/teacher' },
   { prefix: '/portal/student', loginPath: '/login/student' },
-  { prefix: '/portal/parent', loginPath: '/login/parent' },
 ];
 
 export async function proxy(request: NextRequest) {

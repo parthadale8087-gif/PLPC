@@ -35,22 +35,6 @@ export async function GET(request: NextRequest) {
     if (!permitted) {
       return NextResponse.json({ error: 'Access denied to this study material.' }, { status: 403 });
     }
-  } else if (auth.session.role === 'parent') {
-    const permitted =
-      material.is_published &&
-      material.material_type === 'test_paper' &&
-      auth.session.children.some(
-        (child) =>
-          material.class_id === child.class_id &&
-          (material.batch_id === null || material.batch_id === child.batch_id)
-      );
-
-    if (!permitted) {
-      return NextResponse.json(
-        { error: 'Access denied: this material is not assigned to a linked child.' },
-        { status: 403 }
-      );
-    }
   } else if (auth.session.role === 'teacher') {
     const isOwner = material.uploaded_by === auth.session.userId;
     const { data: assigned } = material.batch_id

@@ -5,7 +5,7 @@ import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 const loginSchema = z.object({
-  role: z.enum(['student', 'teacher', 'admin', 'parent']),
+  role: z.enum(['student', 'teacher', 'admin']),
   identifier: z.string().trim().min(3, 'Enter your ID or email'),
   password: z.string().min(1, 'Enter your password'),
 });
@@ -98,51 +98,6 @@ export async function POST(request: NextRequest) {
       }
       loginEmail = student.email;
       targetProfileId = student.profile_id;
-    } else if (role === 'parent') {
-      // Parents may sign in with their registered email address or 10-digit mobile.
-      const normalized = identifier.trim();
-      let parentProfile: { id: string; email: string; is_active: boolean } | null = null;
-
-      if (normalized.includes('@')) {
-        const { data } = await admin
-          .from('profiles')
-          .select('id, email, is_active, role')
-          .eq('email', normalized.toLowerCase())
-          .eq('role', 'parent')
-          .maybeSingle();
-        if (data) parentProfile = data;
-      } else {
-        const { data } = await admin
-          .from('profiles')
-          .select('id, email, is_active, role')
-          .eq('phone', normalized)
-          .eq('role', 'parent')
-          .maybeSingle();
-
-        if (data) {
-          parentProfile = data;
-        } else {
-          const { data: parentRow } = await admin
-            .from('parents')
-            .select('profile_id, email, is_active')
-            .eq('mobile', normalized)
-            .maybeSingle();
-          if (parentRow?.is_active) {
-            parentProfile = {
-              id: parentRow.profile_id,
-              email: parentRow.email,
-              is_active: true,
-            };
-          }
-        }
-      }
-
-      if (!parentProfile || !parentProfile.is_active) {
-        recordFailedAttempt(clientKey);
-        return NextResponse.json({ error: GENERIC_AUTH_ERROR }, { status: 401 });
-      }
-      loginEmail = parentProfile.email;
-      targetProfileId = parentProfile.id;
     } else {
       const { data: adminProfile } = await admin
         .from('profiles')
@@ -190,7 +145,7 @@ export async function POST(request: NextRequest) {
     loginAttempts.delete(clientKey);
 
     const redirectTo =
-      (role === 'student' || role === 'parent') && profile.must_change_password
+      role === 'student' && profile.must_change_password
         ? `/portal/${role}/change-password`
         : `/portal/${role}`;
 

@@ -105,7 +105,7 @@ export function AdmissionForm({ classes, batches, supabaseConfigured }: Admissio
               <span className="font-mono text-red-700">{submittedRef}</span>
             </div>
             <p className="mt-3 text-xs text-slate-600">
-              Note: Parent portal access and temporary passwords are issued strictly after Admin
+              Note: Student portal access and temporary passwords are issued strictly after Admin
               approval and verification of the student record.
             </p>
             <button

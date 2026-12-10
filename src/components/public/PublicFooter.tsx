@@ -28,7 +28,7 @@ export function PublicFooter() {
       { label: 'Board (11th & 12th)', href: '/#courses?stream=Board' },
     ],
     portals: [
-      { label: 'Parent Portal Login', href: '/login/parent', icon: Users },
+      { label: 'Student Portal Login', href: '/login/student', icon: GraduationCap },
       { label: 'Faculty / Teacher Login', href: '/login/teacher', icon: Users },
       { label: 'Admin Management Console', href: '/login/admin', icon: Shield },
       { label: 'Online Admission Form', href: '/admissions', icon: Award },
